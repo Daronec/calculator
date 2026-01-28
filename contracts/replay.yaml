@@ -1,0 +1,65 @@
+name: replay
+
+description: >
+  Контракт для Deterministic Replay — детерминированного воспроизведения событий.
+  Replay не пересчитывает формулы, а проверяет соответствие поведения.
+
+# Инварианты Replay
+invariants:
+  - id: REPLAY_IS_DETERMINISTIC
+    description: >
+      Воспроизведение одного и того же Audit Trail должно производить
+      идентичное состояние. Один вход → один выход.
+
+  - id: NO_SIDE_EFFECTS_IN_REPLAY
+    description: >
+      Replay не должен выполнять побочные эффекты (IO, вычисления, UI).
+      Replay только проверяет соответствие поведения.
+
+  - id: REPLAY_MUST_MATCH_AUDIT
+    description: >
+      Каждый шаг replay должен соответствовать событию в Audit Trail.
+      Нет шагов без событий, нет событий без шагов.
+
+  - id: REPLAY_PRESERVES_CAUSALITY
+    description: >
+      Replay должен сохранять причинно-следственные связи из Audit Trail.
+      Порядок событий не может быть изменен.
+
+# Правила Replay
+replay_rules:
+  - id: INTENT_REPLAY
+    description: >
+      Intent события воспроизводятся через FSM transitions.
+      Replay проверяет, что переход состояния соответствует контракту.
+
+  - id: EFFECT_REPLAY
+    description: >
+      Effect события проверяются на соответствие контракту.
+      Replay не выполняет эффекты, а проверяет их правильность.
+
+  - id: ENGINE_REPLAY
+    description: >
+      Engine call события проверяются, но не выполняются.
+      Replay не пересчитывает формулы.
+
+  - id: DISPLAY_REPLAY
+    description: >
+      Display update события проверяются на соответствие формуле:
+      DisplayedValue = format(UnitConversion.fromSI(EngineResult.valueSI, Unit))
+
+# Запрещенные паттерны
+forbidden:
+  - recalculation_in_replay
+  - io_operations_in_replay
+  - ui_rendering_in_replay
+  - state_mutation_outside_replay
+  - event_order_modification
+
+# Требуемые поведения
+required_behaviors:
+  - deterministic_replay
+  - causality_preservation
+  - contract_verification
+  - no_side_effects
+

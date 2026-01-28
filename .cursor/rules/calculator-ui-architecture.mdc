@@ -1,0 +1,62 @@
+---
+description: Архитектура UI компонентов калькулятора
+globs: lib/features/calculator/presentation/widgets/*.dart,lib/features/calculator/presentation/screens/calculator/*.dart
+---
+
+# Архитектура UI калькулятора
+
+## Принципы разделения ответственности
+
+### 1. WidgetModel (calculator_wm.dart)
+- **Бизнес-логика**: Вычисления, состояние, обработка ввода
+- **ValueNotifier**: Управление реактивными данными
+- **НЕ содержит**: UI код, виджеты
+
+### 2. UI Компоненты
+- **CompositeUnitDisplay**: Отображение чисел составных единиц
+- **FractionDisplay**: Отображение дробей
+- **Layout компоненты**: Структура экрана
+
+### 3. ValueNotifier паттерн
+```dart
+// В WidgetModel
+late final ValueNotifier<String> display = ValueNotifier<String>('0');
+late final ValueNotifier<String> leftUnitDisplay = ValueNotifier<String>('');
+late final ValueNotifier<String> rightUnitDisplay = ValueNotifier<String>('');
+
+// В UI
+ValueListenableBuilder<String>(
+  valueListenable: wm.display,
+  builder: (context, display, child) {
+    // UI код
+  },
+)
+```
+
+## Критические правила
+
+### 1. Разделение данных и отображения
+- **Данные**: В WidgetModel через ValueNotifier
+- **Отображение**: В UI компонентах через ValueListenableBuilder
+- **НЕ смешивать**: Бизнес-логику с UI кодом
+
+### 2. Композиция компонентов
+```dart
+// ПРАВИЛЬНО: Композиция специализированных компонентов
+if (display.contains(' - ') || display.contains('\\frac')) {
+  return CompositeUnitDisplay.fromString(display, fontSize: 36);
+}
+
+// НЕПРАВИЛЬНО: Монолитный компонент
+return Text(display); // Слишком простое решение
+```
+
+### 3. Управление состоянием
+- **Единый источник истины**: ValueNotifier в WidgetModel
+- **Реактивность**: UI автоматически обновляется при изменении данных
+- **Жизненный цикл**: Правильное управление dispose()
+
+## Примеры из проекта
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart) - бизнес-логика
+- [calculator_portrait_layout.dart](mdc:lib/features/calculator/presentation/widgets/calculator_portrait_layout.dart) - UI структура
+- [composite_unit_display.dart](mdc:lib/features/calculator/presentation/widgets/composite_unit_display.dart) - специализированный компонент

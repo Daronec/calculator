@@ -1,0 +1,113 @@
+name: Engine Contract Check
+
+on:
+  pull_request:
+    paths:
+      - 'lib/features/calculator/domain/**'
+      - 'lib/features/calculator/presentation/**'
+      - 'contracts/**'
+      - 'test/contract/**'
+      - 'guards/**'
+      - 'tools/generate_engine_guard.dart'
+      - 'tools/generate_engine_contract_tests.dart'
+      - 'tools/generate_wm_guard.dart'
+      - 'tools/generate_wm_engine_guard.dart'
+      - 'tools/generate_wm_display_guard.dart'
+      - 'tools/generate_cross_layer_guard.dart'
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'lib/features/calculator/domain/**'
+      - 'lib/features/calculator/presentation/**'
+      - 'contracts/**'
+      - 'test/contract/**'
+
+jobs:
+  engine-contract:
+    name: Engine Contract Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.32.0'
+          channel: 'stable'
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Validate engine contract
+        run: |
+          echo "🔒 Validating engine contract..."
+          dart tools/generate_engine_guard.dart
+          bash guards/engine_guard.sh
+
+      - name: Run contract tests
+        run: |
+          echo "🧪 Running contract tests..."
+          flutter test test/contract/
+
+      - name: Check contract completeness
+        run: |
+          echo "📋 Checking contract completeness..."
+          if [ ! -f "contracts/calculator_engine.yaml" ]; then
+            echo "❌ Engine contract file not found"
+            exit 1
+          fi
+          if [ ! -f "contracts/calculator_wm.yaml" ]; then
+            echo "❌ WM contract file not found"
+            exit 1
+          fi
+          echo "✅ Contract files exist"
+
+      - name: Validate WM contract
+        run: |
+          echo "🔒 Validating WM contract..."
+          dart tools/generate_wm_guard.dart
+          bash guards/wm_guard.sh
+
+      - name: Run WM contract tests
+        run: |
+          echo "🧪 Running WM contract tests..."
+          flutter test test/contract/wm_contract_test.dart
+
+      - name: Validate WM ↔ Engine causal contract
+        run: |
+          echo "🔒 Validating WM ↔ Engine causal contract..."
+          dart tools/generate_wm_engine_guard.dart
+          bash guards/wm_engine_guard.sh
+
+      - name: Run WM ↔ Engine causal contract tests
+        run: |
+          echo "🧪 Running WM ↔ Engine causal contract tests..."
+          flutter test test/contract/wm_engine_causal_test.dart
+          flutter test test/golden/wm_equals_flow_test.dart
+
+      - name: Validate WM ↔ Display causal contract
+        run: |
+          echo "🔒 Validating WM ↔ Display causal contract..."
+          dart tools/generate_wm_display_guard.dart
+          bash guards/wm_display_guard.sh
+
+      - name: Run WM ↔ Display causal contract tests
+        run: |
+          echo "🧪 Running WM ↔ Display causal contract tests..."
+          flutter test test/contract/wm_display_causal_test.dart
+
+      - name: Validate Cross-Layer display contract
+        run: |
+          echo "🔒 Validating Cross-Layer display contract..."
+          dart tools/generate_cross_layer_guard.dart
+          bash guards/cross_layer_guard.sh
+
+      - name: Run Cross-Layer display contract tests
+        run: |
+          echo "🧪 Running Cross-Layer display contract tests..."
+          flutter test test/contract/cross_layer_display_test.dart
+

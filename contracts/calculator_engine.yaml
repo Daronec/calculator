@@ -1,0 +1,87 @@
+name: calculator_engine
+
+invariants:
+  - id: EXPLICIT_RESULT
+    description: Engine always returns CalculationResult.success or failure
+
+  - id: NO_THROW
+    description: Engine never throws exceptions
+
+  - id: NO_NAN_NO_INF
+    description: Engine must not return NaN or Infinity
+
+  - id: SI_ONLY
+    description: Engine accepts and returns SI units only
+
+  - id: DERIVED_IS_READONLY
+    description: Derived values must not influence calculation
+
+forbidden_patterns:
+  - "throw "
+  - "Exception("
+  - "NaN"
+  - "Infinity"
+
+required_behaviors:
+  - validation_before_calculation
+  - explicit_error_codes
+
+# Причинно-следственные правила (E9)
+# Определяют формальные законы физики и архитектуры
+causal_rules:
+  - id: RESULT_DEPENDS_ONLY_ON_INPUT
+    description: Результат зависит только от входных данных
+    when:
+      input_equal: true
+    then:
+      result_equal: true
+
+  - id: DERIVED_DOES_NOT_AFFECT_RESULT
+    description: Производные значения не влияют на результат расчета
+    when:
+      derived_changed: true
+    then:
+      result_equal: true
+
+  - id: FLOW_REGIME_DETERMINED_BY_RE
+    description: Режим течения определяется числом Рейнольдса
+    when:
+      reynolds_less_than: 2300
+    then:
+      flow_regime: laminar
+
+  - id: TURBULENT_FLOW_REQUIRES_FRICTION_FACTOR
+    description: Турбулентный режим требует расчета коэффициента трения
+    when:
+      flow_regime: turbulent
+    then:
+      friction_factor_present: true
+
+  - id: LOCAL_LOSSES_REQUIRE_K_SUM
+    description: Местные потери требуют наличия суммы K-факторов
+    when:
+      local_losses_present: true
+    then:
+      k_sum_present: true
+
+# Зависимости между компонентами (E9)
+# Определяют что МОЖНО и что НЕЛЬЗЯ делать в определенных условиях
+dependencies:
+  - id: NO_FRICTION_FACTOR_IN_LAMINAR
+    description: Коэффициент трения для турбулентного режима не должен использоваться в ламинарном
+    forbidden_when:
+      flow_regime: laminar
+      friction_factor_formula: turbulent
+
+  - id: LOCAL_LOSS_REQUIRES_VELOCITY
+    description: Расчет местных потерь требует наличия скорости
+    required_when:
+      local_losses_present: true
+      velocity_present: true
+
+  - id: PRESSURE_LOSS_REQUIRES_DIAMETER
+    description: Расчет потерь давления требует наличия диаметра
+    required_when:
+      calculation_type: pressureLoss
+      diameter_present: true
+

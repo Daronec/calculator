@@ -1,0 +1,833 @@
+{
+  "@@locale": "ru",
+  "@segmentCommon": {
+    "---------": "---------",
+    "description": "Общие строки локализации, использующиеся во всём приложении"
+  },
+  "applicationName": "Инженерный калькулятор",
+  "ok": "OK",
+  "done": "Готово",
+  "cancel": "Отмена",
+  "delete": "Удалить",
+  "edit": "Редактировать",
+  "save": "Сохранить",
+  "calculate": "Рассчитать",
+  "calculateAirExchange": "Рассчитать воздухообмен",
+  "selectCategory": "Выберите категорию",
+  "selectUnit": "Выберите единицу",
+  "back": "Назад",
+  "requiredFieldError": "Заполните обязательное поле",
+  "invalidFieldValueError": "Неверный формат",
+  "minValueError": "Минимальное значение: {value}",
+  "@minValueError": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "maxValueError": "Максимальное значение: {value}",
+  "@maxValueError": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueMustBePositive": "Значение должно быть больше 0",
+  "valueCannotBeNegative": "Значение не может быть отрицательным",
+  "unitConversionError": "Ошибка конвертации единиц",
+  "chartConversionError": "Не удалось конвертировать график в изображение",
+  "airFlowUnitLabel": "Расход воздуха, м³/с",
+  "pressureUnitLabel": "Давление, Па",
+  "powerUnitLabel": "Мощность, кВт",
+  "airFlowValue": "{value} м³/с",
+  "@airFlowValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "pressureValue": "{value} Па",
+  "@pressureValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "powerValue": "{value} кВт",
+  "@powerValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "systemCurveCoefficient": "K = {value} Па/(м³/с)²",
+  "@systemCurveCoefficient": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hvacReportTitle": "Отчёт по расчёту вентиляции",
+  "projectLabel": "Проект",
+  "dateLabel": "Дата",
+  "versionLabel": "Версия",
+  "inputDataTitle": "Исходные данные",
+  "airFlowLabelSimple": "Расход воздуха",
+  "totalPressureLossLabel": "Суммарные потери давления",
+  "systemCoefficientLabel": "Коэффициент системы (K)",
+  "calculationResultsTitle": "Результаты расчёта",
+  "workingPointFlowLabel": "Рабочая точка (расход)",
+  "workingPointPressureLabel": "Рабочая точка (давление)",
+  "requiredPowerLabel": "Требуемая мощность",
+  "equipmentSelectionTitle": "Подбор оборудования",
+  "selectedFanLabel": "Выбранный вентилятор",
+  "fanComparisonTitle": "Сравнение вентиляторов",
+  "fanLabel": "Вентилятор",
+  "pressureColumnLabel": "Давление, Па",
+  "powerColumnLabel": "Мощность, кВт",
+  "statusColumnLabel": "Статус",
+  "formula": "Формула:",
+  "result": "Результат",
+  "clearTapeTitle": "Очистить ленту?",
+  "clearTapeMessage": "Вы уверены, что хотите очистить всю ленту операций?",
+  "clearTapeConfirm": "Очистить",
+  "paperlessTapeTitle": "Лента операций",
+  "tapeEmpty": "Лента пуста",
+  "tapeEmptyHint": "Выполните операции, чтобы увидеть их здесь",
+  
+  "@segmentNavigation": {
+    "---------": "---------",
+    "description": "Навигация и вкладки"
+  },
+  "calculatorTab": "Калькулятор",
+  "calculationsTab": "Расчёты",
+  "notebookTab": "Блокнот",
+  
+  "@segmentCalculator": {
+    "---------": "---------",
+    "description": "Калькулятор"
+  },
+  "calculatorTitle": "Инженерный калькулятор",
+  "historyTitle": "История вычислений",
+  "measurementSettingsTooltip": "Настройки единиц измерения",
+  "switchToSimpleModeTooltip": "Переключить на простой режим",
+  "switchToScientificModeTooltip": "Переключить на научный режим",
+  "clearButton": "C",
+  "backspaceButton": "⌫",
+  "leftParenthesis": "(",
+  "rightParenthesis": ")",
+  "zeroDisplay": "0",
+  "sinFunction": "sin",
+  "cosFunction": "cos",
+  "tanFunction": "tan",
+  "lnFunction": "ln",
+  "powerOperator": "^",
+  "sqrtFunction": "√",
+  "logFunction": "log",
+  "piConstant": "π",
+  "eConstant": "e",
+  "divideOperator": "÷",
+  "multiplyOperator": "×",
+  "subtractOperator": "-",
+  "addOperator": "+",
+  "equalsOperator": "=",
+  "decimalPoint": ".",
+  "digit0": "0",
+  "digit1": "1",
+  "digit2": "2",
+  "digit3": "3",
+  "digit4": "4",
+  "digit5": "5",
+  "digit6": "6",
+  "digit7": "7",
+  "digit8": "8",
+  "digit9": "9",
+  "clearHistoryTitle": "Очистить историю",
+  "clearHistoryMessage": "Вы уверены, что хотите удалить всю историю вычислений?",
+  "clearHistoryConfirm": "Очистить",
+  "deleteItemTitle": "Удалить запись",
+  "deleteItemMessage": "Удалить \"{expression} = {result}\"?",
+  "deleteItemConfirm": "Удалить",
+  "selectPipeMaterialTitle": "Выберите материал трубы",
+  "selectPipeSizeTitle": "Выберите размер трубы",
+  "manualPipeSizeInput": "Введите размер трубы",
+  "pipeSizeInInches": "Размер (дюймы)",
+  "manualInput": "Ручной ввод",
+  "confirm": "Подтвердить",
+  "pipeSizeNotFoundApproximate": "Спецификация для размера {size}\" не найдена. Используются приблизительные значения.",
+  "@pipeSizeNotFoundApproximate": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pipeSizeSearch": "Поиск",
+  "pipeSizeSearchHint": "Введите размер для поиска",
+  "pipeSizeOd": "OD:",
+  "pipeSizeId": "ID:",
+  "pipeSizeThickness": "Толщина:",
+  "pipeSizeWeight": "Вес:",
+  "pipeSizeWeightUnit": "lb/ft",
+  "pipeSizeDisplayFormat": "Размер: {size}\", OD: {od}\", ID: {id}\", Вес: {weight} {unit}",
+  "@pipeSizeDisplayFormat": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "od": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  
+  "@segmentCalculations": {
+    "---------": "---------",
+    "description": "Расчёты"
+  },
+  "calculationsTitle": "Расчёты",
+  "selectCalculationCategory": "Выберите категорию расчетов:",
+  "calculationScreenInDevelopment": "Экран расчета в разработке",
+  "electricalCategoryName": "Электрика",
+  "electricalCategoryDescription": "Расчеты электрических параметров",
+  "electricalCalculationsTitle": "Электрические расчеты",
+  "hvacCategoryName": "Отопление и кондиционирование",
+  "hvacCategoryDescription": "Расчеты систем отопления и кондиционирования",
+  "hvacCalculationsTitle": "Отопление и кондиционирование",
+  "phoneMeasurementCategoryName": "Измерение с помощью телефона",
+  "phoneMeasurementCategoryDescription": "Измерения с использованием датчиков телефона",
+  "phoneMeasurementTitle": "Измерения телефона",
+  "convertersCategoryName": "Конвертеры",
+  "convertersCategoryDescription": "Конвертация единиц измерения",
+  "convertersTitle": "Конвертеры",
+  "unitConverterTitle": "Конвертер единиц",
+  "selectUnitCategory": "Выберите категорию единиц измерения",
+  "categoryLabel": "Категория:",
+  "enterValue": "Введите значение",
+  "fromLabel": "Из",
+  "toLabel": "В",
+  "enterValueAndSelectUnits": "Введите значение и выберите единицы",
+  "constructionCategoryName": "Строительство",
+  "constructionCategoryDescription": "Строительные расчеты для частного дома",
+  "electricalCalculationsSubcategoryName": "Электрические расчеты",
+  "hvacExhaustFanByFixturesSubcategoryName": "Размер вытяжного вентилятора по оборудованию",
+  "hvacExhaustFanByRoomSizeSubcategoryName": "Размер вытяжного вентилятора по размеру помещения",
+  "hvacWholeHouseFanSubcategoryName": "Вентилятор для всего дома",
+  "hvacAirFlowSubcategoryName": "Поток воздуха",
+  "hvacAtticVentilationSubcategoryName": "Вентиляция чердака",
+  "hvacHeatingEstimatorSubcategoryName": "Оценщик отопления",
+  "phoneHeightEstimateSubcategoryName": "Оценка высоты",
+  "phoneGradeSlopeSubcategoryName": "Уклон и наклон",
+  "phoneTriangleLevelSubcategoryName": "Треугольник - уровень",
+  "phoneTriangleUnevenSubcategoryName": "Треугольник - неровный",
+  "phoneHorizontalLevelSubcategoryName": "Горизонтальный уровень и смещение",
+  "phoneVerticalLevelSubcategoryName": "Вертикальный уровень и смещение",
+  "converterAirPressureSubcategoryName": "Давление воздуха",
+  "converterDensitySubcategoryName": "Плотность",
+  "converterElectricalCurrentSubcategoryName": "Электрический ток",
+  "converterElectricalPowerSubcategoryName": "Электрическая мощность",
+  "converterElectricalVoltageSubcategoryName": "Электрическое напряжение",
+  "converterFlowRateSubcategoryName": "Скорость потока",
+  "converterFluidSubcategoryName": "Жидкость",
+  "converterLengthSubcategoryName": "Длина",
+  "converterMechanicalPowerSubcategoryName": "Механическая мощность",
+  "converterMomentSubcategoryName": "Момент",
+  "converterPressureSubcategoryName": "Давление",
+  "converterTemperatureSubcategoryName": "Температура",
+  "converterTorqueSubcategoryName": "Крутящий момент",
+  "converterWeightSubcategoryName": "Вес",
+  "converterWeightOfLiquidsSubcategoryName": "Вес жидкостей",
+  "constructionRectangleAreaSubcategoryName": "Площадь прямоугольника",
+  "constructionTriangleAreaSubcategoryName": "Площадь треугольника",
+  "constructionTrapezoidAreaSubcategoryName": "Площадь трапеции",
+  "constructionVolumeBoxSubcategoryName": "Объем параллелепипеда",
+  "constructionVolumeCylinderSubcategoryName": "Объем цилиндра",
+  "constructionSlopePercentSubcategoryName": "Уклон в процентах",
+  "constructionElevationSubcategoryName": "Расчет превышений",
+  "constructionRafterLengthSubcategoryName": "Длина стропил",
+  "constructionRoofAreaSingleSubcategoryName": "Площадь кровли (односкатная)",
+  "constructionRoofAreaDoubleSubcategoryName": "Площадь кровли (двускатная)",
+  "constructionConcreteFoundationSubcategoryName": "Бетон для фундамента",
+  "constructionBrickCountSubcategoryName": "Количество кирпича/блоков",
+  "constructionCementBagsSubcategoryName": "Количество мешков цемента",
+  "radiusLabel": "Радиус",
+  "lengthLabelSimple": "Длина",
+  "widthLabelSimple": "Ширина",
+  "angleLabel": "Угол наклона (градусы)",
+  
+  "@segmentHVAC": {
+    "---------": "---------",
+    "description": "HVAC расчеты"
+  },
+  "hvacExhaustFanByRoomSizeTitle": "Расчет воздухообмена по СП 60.13330.2012",
+  "hvacExhaustFanByEquipmentTitle": "Размер вытяжного вентилятора по оборудованию",
+  "hvacAtticVentilationTitle": "Вентиляция чердака",
+  "hvacWholeHouseFanTitle": "Расчет вентиляции для всего дома",
+  "wholeHouseFanTitle": "Вентилятор для всего дома",
+  "calculationFormula": "Формула расчета",
+  "requiredFanSize": "Требуемый размер вентилятора для всего дома: {value} {unit}",
+  "@requiredFanSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "airFlowTitle": "Поток воздуха",
+  "airExchangeCalculation": "Расчет воздухообмена",
+  "airExchangeFormula": "L = n × V (по кратности) или L = N × L_чел (по людям)",
+  "airExchangeFormulaTooltip": "L - расход воздуха (м³/ч)\nn - кратность воздухообмена (1/ч)\nV - объем помещения (м³)\nN - количество людей\nL_чел - норма воздуха на человека (м³/ч)",
+  "airExchangeDescription": "Расчет воздухообмена для обеспечения нормального микроклимата: свежий воздух, удаление углекислого газа, влаги, запахов и вредных веществ.",
+  "calculationMethod": "Метод расчета",
+  "roomType": "Тип помещения",
+  "roomDimensions": "Размеры помещения",
+  "areaLabel": "Площадь ({unit})",
+  "velocityLabel": "Скорость ({unit})",
+  "atticAreaLabel": "Площадь чердака ({unit})",
+  "lengthLabel": "Длина ({unit})",
+  "widthLabel": "Ширина ({unit})",
+  "heightLabel": "Высота ({unit})",
+  "peopleCountLabel": "Количество людей",
+  "roomDimensionsHelper": "Внутренние размеры помещения",
+  "peopleCountHelper": "Количество людей в помещении",
+  "thermalLoadCalculation": "Расчет вентиляции по тепловой нагрузке",
+  "thermalLoadFormula": "CFM = BTU/час / (1.08 × ΔT)",
+  "thermalLoadFormulaTooltip": "CFM - расход воздуха (куб.фут/мин)\nBTU/час - тепловая мощность оборудования\n1.08 - константа для воздуха\nΔT - разность температур (°F)",
+  "thermalLoadDescription": "Этот расчет определяет необходимую производительность вентилятора для удаления тепла, выделяемого оборудованием (плита, духовка, сушилка и т.д.)",
+  "equipmentPowerLabel": "Тепловая мощность оборудования ({unit})",
+  "equipmentPowerHelper": "Например: плита 3000 Вт, духовка 2000 Вт, сушилка 5000 Вт",
+  "temperatureDifferenceLabel": "Разность температур ({unit})",
+  "temperatureDifferenceHelper": "Например: 20°C для кухни, 15°C для ванной",
+  "wholeHouseFanFormula": "CFM = Площадь дома × 0.35",
+  "wholeHouseFanFormulaTooltip": "CFM - расход воздуха (куб.фут/мин)\nПлощадь дома - общая площадь дома (кв.фут)\n0.35 - коэффициент для жилых домов",
+  "houseAreaLabel": "Площадь дома ({unit})",
+  "houseAreaHelper": "Общая площадь дома",
+  "thermalLoadCalculationTitle": "Расчет вентиляции по тепловой нагрузке",
+  "calculateButton": "Рассчитать",
+  "resultTitle": "Результат расчета",
+  "airFlowDescriptionMetric": "кубические метры в минуту",
+  "airFlowDescriptionImperial": "кубические футы в минуту",
+  "powerDescriptionMetric": "ватты",
+  "powerDescriptionImperial": "британские тепловые единицы в час",
+  "whereLabel": "где:",
+  "airFlowLabel": "{unit} - {description}",
+  "powerLabelHvac": "{unit} - {description}",
+  "tempLabel": "{unit} - {description}",
+  "fanCapacityResult": "Производительность вентилятора",
+  "fanCapacityDescription": "Необходимая производительность вентилятора для удаления тепла от оборудования",
+  
+  "@segmentElectrical": {
+    "---------": "---------",
+    "description": "Электрические расчеты"
+  },
+  "voltageLabel": "Напряжение ({unit})",
+  "powerLabel": "Мощность ({unit})",
+  "currentLabel": "Сила тока ({unit})",
+  "selectCalculationType": "Выберите тип расчета",
+  "ampsFromVoltsPower": "Амперы по вольтам и мощности",
+  "voltsFromAmpsPower": "Вольты по амперам и мощности", 
+  "powerFromAmpsVolts": "Мощность по амперам и вольтам",
+  "ampsCalculationDescription": "Расчет силы тока по формуле: I = P / U",
+  "voltsCalculationDescription": "Расчет напряжения по формуле: U = P / I",
+  "powerCalculationDescription": "Расчет мощности по формуле: P = U × I",
+  "ampsFormula": "I = P / U",
+  "voltsFormula": "U = P / I", 
+  "powerFormula": "P = U × I",
+  "ampsResult": "Сила тока",
+  "voltsResult": "Напряжение",
+  "powerResult": "Мощность",
+  
+  "@segmentMeasurement": {
+    "---------": "---------",
+    "description": "Единицы измерения"
+  },
+  "measurementSettingsTitle": "Единицы измерения",
+  "measurementSystemTitle": "Система единиц измерения",
+  "measurementSystemDescription": "Выберите систему единиц измерения для расчетов. Это повлияет на отображение результатов в различных калькуляторах.",
+  "lengthUnitLabelShort": "Длина:",
+  "areaUnitLabelShort": "Площадь:",
+  "weightUnitLabelShort": "Вес:",
+  "temperatureUnitLabelShort": "Температура:",
+  "metricSystemName": "Метрическая",
+  "metricSystemDescription": "Метры, килограммы, литры",
+  "imperialSystemName": "Имперская",
+  "imperialSystemDescription": "Футы, фунты, галлоны",
+  "englishSystemName": "Английская",
+  "englishSystemDescription": "Ярды, стоуны, пинты",
+  
+  "@segmentNotebook": {
+    "---------": "---------",
+    "description": "Блокнот"
+  },
+  "notebookTitle": "Блокнот",
+  "createNoteTooltip": "Создать заметку",
+  "searchNotesHint": "Поиск заметок...",
+  "noNotes": "Нет заметок",
+  "createFirstNoteHint": "Нажмите + чтобы создать первую заметку",
+  "emptyNote": "Пустая заметка",
+  "newNote": "Новая заметка",
+  "editNote": "Редактировать заметку",
+  "draft": "Черновик",
+  "exportAsMarkdown": "Экспортировать как Markdown",
+  "exportAsPdf": "Экспортировать как PDF",
+  "export": "Экспорт",
+  "noteTitleHint": "Заголовок заметки...",
+  "noteContentHint": "Начните писать заметку",
+  "editModeTooltip": "Режим редактирования",
+  "previewModeTooltip": "Предпросмотр",
+  "saveNoteTooltip": "Сохранить заметку",
+  "justNow": "Только что",
+  "daysAgo": "{count} дн. назад",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} ч. назад",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesAgo": "{count} мин. назад",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorOpeningNoteEditor": "Ошибка открытия редактора заметок: {error}",
+  "@errorOpeningNoteEditor": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNoteTitle": "Удалить заметку?",
+  "deleteNoteMessage": "Вы уверены, что хотите удалить заметку \"{title}\"?",
+  "deleteNoteConfirm": "Удалить",
+  "noNotesTitle": "Нет заметок",
+  "noNotesMessage": "Создайте первую заметку, нажав на кнопку +",
+  
+  "@segmentUnitConverter": {
+    "---------": "---------",
+    "description": "Конвертер единиц"
+  },
+  "selectCategoryHint": "Выберите категорию",
+  "enterValueLabel": "Введите значение",
+  "selectUnitHint": "Выберите единицу",
+  "convertButton": "Конвертировать",
+  "resultLabel": "Результат",
+  
+  "@segmentPhone": {
+    "---------": "---------",
+    "description": "Телефонные поля"
+  },
+  "phoneInputInvalidPhoneNumber": "Неверный формат телефона",
+  "phoneInputCountryPickerTitle": "Выберите страну",
+  
+  "@segmentValidators": {
+    "---------": "---------",
+    "description": "Валидаторы"
+  },
+  "invalidLinkError": "Некорректный формат ссылки",
+  "invalidFieldMaxLengthError": "Не более {count} символов",
+  
+  "@segmentDateTime": {
+    "---------": "---------",
+    "description": "Дата и время"
+  },
+  "shortMin": "мин",
+  "shortHour": "ч",
+  "shortDay": "д",
+  "shortMonth": "мес",
+  "through": "через",
+  
+  "@segmentCalculatorErrors": {
+    "---------": "---------",
+    "description": "Ошибки калькулятора"
+  },
+  "calculatorError": "Ошибка",
+  "calculationError": "Ошибка вычисления: {error}",
+  "divisionByZeroError": "Деление на ноль",
+  "squareRootOfNegativeError": "Квадратный корень из отрицательного числа",
+  "noDescriptionAvailable": "Описание отсутствует",
+  "close": "Закрыть",
+  "errorLoadingMeasurementSystem": "Ошибка загрузки системы единиц измерения",
+  "errorSettingUnit": "Ошибка установки единицы",
+  "errorUnitConversion": "Ошибка конвертации единиц",
+  "errorConvertingToBaseUnit": "Ошибка конвертации в базовую единицу",
+  "errorParsingValue": "Ошибка парсинга значения",
+  "errorCalculation": "Ошибка вычисления",
+  "errorCircleCalculation": "Ошибка вычисления Circle",
+  "errorPressureCalculation": "Ошибка вычисления Pressure",
+  "errorForceCalculation": "Ошибка вычисления Force",
+  "errorAreaCalculation": "Ошибка вычисления Area",
+  "errorFlowCalculation": "Ошибка вычисления Flow",
+  "errorVelocityCalculation": "Ошибка вычисления Velocity",
+  "errorAngleCalculation": "Ошибка вычисления угла",
+  "errorToArcCalculation": "Ошибка вычисления T.O./Arc",
+  "errorSelectingMaterial": "Ошибка выбора материала",
+  "errorSelectingPipeSize": "Ошибка выбора размера трубы",
+  "errorSelectingElbowType": "Ошибка выбора типа отвода",
+  "errorPercentCalculation": "Ошибка вычисления процента",
+  "errorOffsetCalculation": "Ошибка обработки Offset",
+  "errorRunCalculation": "Ошибка обработки Run",
+  "errorTravelCalculation": "Ошибка обработки Travel",
+  "errorCutbackCalculation": "Ошибка вычисления Cutback",
+  "errorWelderGapSave": "Ошибка сохранения Welder's Gap",
+  "errorRollSave": "Ошибка сохранения Roll",
+  "errorDmsDegConversion": "Ошибка конвертации DMS ↔ DEG",
+  "errorLoadingPipeDatabase": "Ошибка загрузки базы данных труб",
+  "errorLoadingFittingRadiiDatabase": "Ошибка загрузки базы данных радиусов фитингов",
+  "errorGettingHistory": "Ошибка получения истории",
+  "errorClearingHistory": "Ошибка очистки истории",
+  "errorDeletingItem": "Ошибка удаления элемента",
+  "errorSavingToMemory": "Ошибка сохранения в память",
+  "errorMemoryOperation": "Ошибка работы с памятью",
+  "errorSavingUnitCost": "Ошибка сохранения стоимости единицы",
+  "errorCostCalculation": "Ошибка вычисления стоимости",
+  "materialLabel": "Материал: {material}",
+  "materialSizeLabel": "Материал: {material}, Размер: {size}\"",
+  "materialAvailableLabel": "Материал: {material} (доступно: {available})",
+  
+  "@segmentConstructionCalculations": {
+    "---------": "---------",
+    "description": "Строительные расчеты"
+  },
+  "constructionCalculationError": "Ошибка расчета: {error}",
+  "lengthWidthHeightMustBePositive": "Длина, ширина и высота должны быть больше нуля",
+  "lengthWidthMustBePositive": "Длина и ширина должны быть больше нуля",
+  "widthMustBePositive": "Ширина должна быть больше нуля",
+  "heightMustBePositive": "Высота должна быть больше нуля",
+  "baseHeightMustBePositive": "Основание и высота должны быть больше нуля",
+  "lengthWidthMustBeNonNegative": "Длина и ширина должны быть неотрицательными",
+  "baseHeightMustBeNonNegative": "Основание и высота должны быть неотрицательными",
+  "lengthWidthHeightMustBeNonNegative": "Длина, ширина и высота должны быть неотрицательными",
+  "areasMustBePositiveWasteFactorGreaterEqualOne": "Площади должны быть больше нуля, коэффициент запаса >= 1",
+  "openingAreaCannotExceedWallArea": "Площадь проемов не может быть больше площади стены",
+  "angleMustBeInRange": "Угол должен быть в диапазоне (0, 90) градусов",
+  "runCannotBeZero": "Горизонтальное расстояние не может быть нулевым",
+  "slopeDistanceMustBeNonNegative": "Уклон и расстояние должны быть неотрицательными",
+  "allValuesMustBeNonNegative": "Все значения должны быть неотрицательными",
+  "brickSizeWithMortarCannotBeZero": "Размер кирпича с раствором не может быть нулевым",
+  "volumeCementBagWeightMustBePositive": "Все значения должны быть неотрицательными, вес мешка должен быть больше нуля",
+  "formulaLabel": "Формула",
+  "constructionLengthUnitLabel": "Единица измерения длины",
+  "constructionAreaUnitLabel": "Единица измерения площади",
+  "constructionVolumeUnitLabel": "Единица измерения объема",
+  "brickCountResultLabel": "Количество блоков/кирпичей",
+  "cementBagsResultLabel": "Количество мешков",
+  "piecesUnit": "шт.",
+  "bagsUnit": "мешков",
+  "brickCountFormula": "Количество = (площадь_стены - площадь_проемов) / площадь_блока × коэффициент_запаса",
+  "cementBagsFormula": "Мешки = (объем_бетона × кг_цемента_на_м³) / вес_мешка",
+  "rectangleAreaFormula": "A = длина × ширина",
+  "triangleAreaFormula": "A = (основание × высота) / 2",
+  "trapezoidAreaFormula": "A = ((основание1 + основание2) × высота) / 2",
+  "boxVolumeFormula": "V = длина × ширина × высота",
+  "cylinderVolumeFormula": "V = π × радиус² × высота",
+  "baseLabel": "Основание",
+  "heightLabelSimple": "Высота",
+  "angleLabel": "Угол наклона (градусы)",
+  "rafterLengthResultLabel": "Длина стропила",
+  "slopePercentResultLabel": "Уклон",
+  "slopeDegreesResultLabel": "Угол наклона",
+  "riseLabel": "Подъем",
+  "runLabel": "Горизонтальное расстояние",
+  "slopeLabel": "Уклон (%)",
+  "distanceLabel": "Расстояние",
+  "elevationLabel": "Превышение",
+  "calculationModeFromDimensions": "По ширине и высоте",
+  "calculationModeFromAngle": "По ширине и углу",
+  "elevationFromSlopeMode": "Расчет превышения",
+  "distanceFromElevationMode": "Расчет расстояния",
+  "toggleModeTooltip": "Переключить режим",
+  "roofAreaSingleFormula": "A = длина × ширина / cos(угол)",
+  "roofAreaDoubleFormula": "A = 2 × (длина × ширина / cos(угол))",
+  "rafterLengthFromDimensionsFormula": "L = √(ширина² + высота²)",
+  "rafterLengthFromAngleFormula": "L = ширина / cos(угол)",
+  "elevationFromSlopeFormula": "Превышение = (уклон / 100) × расстояние",
+  "distanceFromElevationFormula": "Расстояние = превышение / (уклон / 100)",
+  "slopePercentFormula": "Уклон (%) = (подъем / горизонтальное расстояние) × 100",
+  
+  "@segmentUnitNames": {
+    "description": "Названия единиц измерения"
+  },
+  "unitNameMm": "Миллиметр",
+  "unitNameCm": "Сантиметр",
+  "unitNameM": "Метр",
+  "unitNameKm": "Километр",
+  "unitNameIn": "Дюйм",
+  "unitNameFt": "Фут",
+  "unitNameYd": "Ярд",
+  "unitNameMi": "Мили",
+  "unitNameMm2": "Квадратный миллиметр",
+  "unitNameCm2": "Квадратный сантиметр",
+  "unitNameM2": "Квадратный метр",
+  "unitNameKm2": "Квадратный километр",
+  "unitNameIn2": "Квадратный дюйм",
+  "unitNameFt2": "Квадратный фут",
+  "unitNameYd2": "Квадратный ярд",
+  "unitNameMm3": "Кубический миллиметр",
+  "unitNameCm3": "Кубический сантиметр",
+  "unitNameM3": "Кубический метр",
+  "unitNameL": "Литр",
+  "unitNameIn3": "Кубический дюйм",
+  "unitNameFt3": "Кубический фут",
+  "unitNameYd3": "Кубический ярд",
+  "unitNameGalUs": "Галлон (US)",
+  "unitNameGalUk": "Галлон (UK)",
+  "unitNameCuFt": "Кубический фут",
+  "unitNamePint": "Пинта",
+  "unitNameQuart": "Кварта",
+  "unitNameKg": "Килограмм",
+  "unitNameG": "Грамм",
+  "unitNameT": "Тонна",
+  "unitNameLb": "Фунт",
+  "unitNameOz": "Унция",
+  "unitNameSt": "Стоун",
+  "unitNameCelsius": "Цельсий",
+  "unitNameFahrenheit": "Фаренгейт",
+  "unitNameKelvin": "Кельвин",
+  "unitNamePa": "Паскаль",
+  "unitNameKpa": "Килопаскаль",
+  "unitNameBar": "Бар",
+  "unitNameAtm": "Атмосфера",
+  "unitNamePsi": "PSI",
+  "unitNameMmhg": "Миллиметр рт.ст.",
+  "unitNameInhg": "Дюйм рт.ст.",
+  "unitNameNm": "Ньютон-метр",
+  "unitNameKgfm": "Килограмм-сила-метр",
+  "unitNameFtlb": "Фут-фунт",
+  "unitNameInlb": "Дюйм-фунт",
+  "unitNameA": "Ампер",
+  "unitNameMa": "Миллиампер",
+  "unitNameKa": "Килоампер",
+  "unitNameV": "Вольт",
+  "unitNameMv": "Милливольт",
+  "unitNameKv": "Киловольт",
+  "unitNameW": "Ватт",
+  "unitNameKw": "Киловатт",
+  "unitNameMw": "Мегаватт",
+  "unitNameHp": "Лошадиная сила",
+  "unitNameHpMetric": "Лошадиная сила (метрическая)",
+  "unitNameBtuh": "BTU в час",
+  "unitNameFtLbS": "Фут-фунт в секунду",
+  "unitNameKgM3": "Килограмм на куб.метр",
+  "unitNameGCm3": "Грамм на куб.сантиметр",
+  "unitNameLbFt3": "Фунт на куб.фут",
+  "unitNameGMl": "Грамм на миллилитр",
+  "unitNameLps": "Литры в секунду",
+  "unitNameM3h": "Кубические метры в час",
+  "unitNameGpm": "Галлоны в минуту",
+  "unitNameCfm": "Кубические футы в минуту",
+  "unitNameCfs": "Кубические футы в секунду",
+  "unitNameKgL": "Килограмм на литр",
+  "unitNameLbGal": "Фунт на галлон",
+  "unitNameOzGal": "Унция на галлон",
+  
+  "@segmentSettings": {
+    "---------": "---------",
+    "description": "Настройки приложения"
+  },
+  "settingsTitle": "Настройки",
+  "settingsDescription": "Настройки приложения: язык, единицы измерения и другие параметры",
+  "languageTitle": "Язык",
+  "languageRussian": "Русский",
+  "languageEnglish": "Английский",
+  "languageRussianDescription": "Русский язык интерфейса",
+  "languageEnglishDescription": "English interface language",
+  "languageChanged": "Язык изменен на {language}",
+  "errorLoadingSettings": "Ошибка загрузки настроек: {error}",
+  "errorSavingSettings": "Ошибка сохранения настроек: {error}",
+  "getLanguageName": "{languageCode, select, ru {Русский} en {Английский} other {Неизвестный}}",
+  "getLanguageDescription": "{languageCode, select, ru {Русский язык интерфейса} en {English interface language} other {Неизвестный язык}}",
+  
+  "@segmentHVACHelpers": {
+    "---------": "---------",
+    "description": "HVAC вспомогательные тексты"
+  },
+  "hvacHeatingEstimatorTitle": "Оценщик отопления",
+  "roomAreaHelper": "Площадь помещения",
+  "selectRoomTypeHelper": "Выберите тип помещения",
+  "temperatureDifferenceHelperHeating": "Разница между желаемой и наружной температурой",
+  "houseAreaHelper": "Общая площадь дома",
+  "ductAreaHelper": "Площадь сечения воздуховода или отверстия",
+  "airVelocityHelper": "Скорость потока воздуха",
+  "atticAreaHelper": "Общая площадь чердака",
+  "heatingFormulaWhere": "где:",
+  "heatingFormulaPowerUnit": "{unit} - {description}",
+  "heatingFormulaAreaUnit": "Площадь в {unit}",
+  "heatingFormulaTempUnit": "Разница температур в {unit}",
+  "heatingFormulaCoefficient": "Коэффициент зависит от типа помещения",
+  "requiredHeatingPower": "Требуемая мощность отопления: {value} {unit}",
+  "@requiredHeatingPower": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  
+  "@segmentConstructionHelpers": {
+    "---------": "---------",
+    "description": "Строительные расчеты вспомогательные тексты"
+  },
+  "lengthLabelSimple": "Длина",
+  "widthLabelSimple": "Ширина",
+  "heightLabelSimple": "Высота",
+  "baseLabel": "Основание",
+  "base1Label": "Основание 1",
+  "base2Label": "Основание 2",
+  "slopeLabel": "Уклон (%)",
+  "riseLabel": "Подъем",
+  "horizontalDistanceLabel": "Горизонтальное расстояние",
+  "angleDegreesLabel": "Угол наклона (градусы)",
+  "wallAreaLabel": "Площадь стены",
+  "openingAreaLabel": "Площадь проемов (окна, двери)",
+  "openingAreaHelper": "Оставьте пустым, если проемов нет",
+  "blockAreaLabel": "Площадь одного блока/кирпича",
+  "wasteFactorLabel": "Коэффициент запаса",
+  "wasteFactorHelper": "Обычно 1.05-1.10 (5-10% запас)",
+  "concreteVolumeLabel": "Объем бетона (м³)",
+  "cementConsumptionLabel": "Расход цемента (кг/м³)",
+  "cementConsumptionHelper": "Обычно 300-400 кг/м³ для М300-М400",
+  "bagWeightLabel": "Вес мешка (кг)",
+  "bagWeightHelper": "Обычно 50 кг",
+  "foundationLengthLabel": "Длина фундамента",
+  "foundationWidthLabel": "Ширина фундамента",
+  "foundationHeightLabel": "Высота фундамента",
+  "areaUnitLabel": "Единица измерения площади",
+  "lengthUnitLabel": "Единица измерения длины",
+  "volumeUnitLabel": "Единица измерения объема",
+  
+  "@segmentConverterHelpers": {
+    "---------": "---------",
+    "description": "Конвертеры вспомогательные тексты"
+  },
+  "enterValueHelper": "Введите значение",
+  "enterTemperatureHelper": "Введите температуру для конвертации",
+  "unitNameFormat": "{symbol} - {name}",
+  "@unitNameFormat": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unitFormat": "{name} ({symbol})",
+  "@unitFormat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "swapUnitsTooltip": "Поменять местами",
+  "swapUnits": "Поменять местами",
+  "converterVolumeTitle": "Конвертер объёма",
+  "converterWeightTitle": "Конвертер веса",
+  "converterLengthTitle": "Конвертер длины",
+  "converterPressureTitle": "Конвертер давления",
+  "converterTemperatureTitle": "Конвертер температуры",
+  "converterTorqueTitle": "Конвертер крутящего момента",
+  "converterMomentTitle": "Конвертер момента",
+  "converterMechanicalPowerTitle": "Конвертер механической мощности",
+  "converterFlowRateTitle": "Конвертер расхода",
+  "converterElectricalVoltageTitle": "Конвертер электрического напряжения",
+  "converterElectricalPowerTitle": "Конвертер электрической мощности",
+  "converterElectricalCurrentTitle": "Конвертер электрического тока",
+  "converterDensityTitle": "Конвертер плотности",
+  "converterAirPressureTitle": "Конвертер давления воздуха",
+  "converterFluidTitle": "Конвертер жидкости",
+  "converterWeightOfLiquidsTitle": "Конвертер веса жидкостей",
+  
+  "@segmentCalculatorRunner": {
+    "---------": "---------",
+    "description": "Универсальный экран калькулятора"
+  },
+  "results": "Результаты:",
+  "fanCatalog": "Каталог вентиляторов",
+  "suitableFans": "Подходящие вентиляторы",
+  "unsuitableFans": "Неподходящие вентиляторы",
+  "fansNotFound": "Вентиляторы не найдены",
+  "chart": "График",
+  "select": "Выбрать",
+  "selectFan": "Выбрать вентилятор",
+  "selectFanMessage": "Вентилятор \"{manufacturer} {model}\" будет выбран для проекта.\n\nРабочее давление: {pressure} Па\nМощность: {power} кВт",
+  "@selectFanMessage": {
+    "placeholders": {
+      "manufacturer": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      },
+      "pressure": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "fanSelected": "Вентилятор \"{manufacturer} {model}\" выбран",
+  "@fanSelected": {
+    "placeholders": {
+      "manufacturer": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "workingPressure": "Рабочее давление",
+  "power": "Мощность",
+  "calculatorsNotFound": "Калькуляторы не найдены",
+  "parameters": "Параметры:",
+  "workingPoint": "Рабочая точка:",
+  "flow": "Расход:",
+  "pressure": "Давление:",
+  "systemCurve": "Кривая системы:",
+  "constructionCategory": "Строительство",
+  "hvacCategory": "HVAC",
+  "electricalCategory": "Электрика",
+  "convertersCategory": "Конвертеры",
+  "suitable": "Подходит",
+  "notSuitable": "Не подходит"
+}

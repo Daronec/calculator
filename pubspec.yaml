@@ -1,0 +1,102 @@
+name: calc
+description: "Инженерный калькулятор с расширенными математическими функциями"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+  flutter: 3.32.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  
+  # UI и навигация
+  auto_route: ^7.8.4
+  cupertino_icons: ^1.0.8
+  elementary: ^3.2.1
+  
+  # State management
+  provider: 6.1.2
+  riverpod: ^2.4.9
+  flutter_riverpod: ^2.4.9
+  
+  # Математические вычисления
+  math_expressions: ^2.4.0
+  complex: ^0.8.0
+  vector_math: ^2.1.4
+  
+  # Локальное хранение
+  shared_preferences: ^2.5.3
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  
+  # Утилиты
+  intl: 0.20.2
+  logger: ^2.6.1
+  path: 1.9.1
+  json_annotation: ^4.9.0
+  dio: ^5.7.0
+  
+  # Voice input intentionally removed.
+  # Reasons:
+  # - Huawei devices without GMS
+  # - APK size constraints
+  # - Runtime download not allowed
+  # Decision: product does NOT support voice input.
+  
+  # Экспорт данных
+  csv: ^6.0.0
+  pdf: ^3.10.7
+  printing: ^5.12.0
+  
+  # Графики
+  fl_chart: ^0.66.2
+  
+  # HTML рендеринг для Markdown
+  flutter_html: ^3.0.0-beta.2
+
+  flutter_easy_dialogs: ^4.0.4
+  rxdart: ^0.28.0
+  freezed_annotation: ^2.4.1
+  package_info_plus: ^9.0.0
+  union_state: ^0.0.3
+  url_launcher: ^6.3.2
+  surf_logger: ^2.0.2
+  mason: ^0.1.1
+  share_plus: ^10.1.2
+
+  # Конвертеры единиц
+  # units_converter: ^0.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  
+  # Testing
+  mockito: ^5.4.4
+  glados: ^1.1.7
+  
+  # Code generation
+  auto_route_generator: ^7.3.2
+  build_runner: ^2.4.7
+  hive_generator: ^2.0.1
+  flutter_launcher_icons: 0.14.4
+  freezed: ^2.4.6
+  json_serializable: ^6.7.1
+  retrofit_generator: ^7.0.8
+  theme_tailor: ^2.1.0
+  dart_style: ^2.3.4
+
+flutter:
+  generate: true
+  uses-material-design: true
+  
+  assets:
+    - lib/features/calculator/data/pipes_database.json
+    - lib/features/calculator/data/fitting_radii_database.json
+

@@ -1,0 +1,29 @@
+---
+description: Константы и конфигурация калькулятора
+---
+
+# Константы и конфигурация калькулятора
+
+## Кнопки калькулятора
+- [app_consts.dart](mdc:lib/util/app_consts.dart) - содержит `propCalcButton` с 40 кнопками
+- Каждая кнопка имеет `mainText`, `secondText` и `style`
+- Стили определяются через `StyleCalculatorButtonEntity`
+
+## Стили кнопок
+- Цвета фона, размеры шрифтов, цвета текста
+- Единый стиль `_styleCalculatorButton` для всех кнопок
+- Адаптивные размеры шрифтов в зависимости от длины текста
+
+## Конфигурация сетки
+- `AppConsts.countCalculatorButton` - количество кнопок в ряду
+- `SliverGridDelegateWithFixedCrossAxisCount` для `GridView`
+- `childAspectRatio: 1.175` для пропорций кнопок
+
+## Единицы измерения
+- Поддерживаемые единицы: `lbs`, `kg`, `gallons`, `liters`, `gpm`, `l/s`, `°C`, `°F`, `Feet`, `Inch`, `mm`
+- Коэффициенты конвертации согласно инструкции Pipe Trades Pro
+- Базовые единицы: `kg`, `liters`, `l/s`, `°C`, `m`
+
+## Файлы
+- [app_consts.dart](mdc:lib/util/app_consts.dart) - основные константы
+- [properties_button_entity.dart](mdc:lib/features/calculator/domain/entities/properties_button_entity.dart) - структура кнопок

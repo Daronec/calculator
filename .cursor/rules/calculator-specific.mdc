@@ -1,0 +1,25 @@
+---
+description: Calculator specific rules
+---
+
+# Специфика инженерного калькулятора
+
+## UI компоненты
+- Кнопки с цветовой схемой для разных типов операций
+- Отображение выражения и результата
+- Индикатор загрузки при вычислениях
+- Адаптивный дизайн для мобильных и десктопных устройств
+
+## ValueListenable архитектура
+- Все изменяемые данные в ICalculatorWM должны быть ValueNotifier
+- Использование ValueListenableBuilder для реактивности UI
+- Правильное управление жизненным циклом (dispose)
+
+## Логика в WidgetModel
+- Вся бизнес-логика должна быть в CalculatorWM
+- CalculatorScreen только отображает UI
+- CalculatorModel содержит только репозиторий
+
+## Примеры
+- [calculator_screen.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_screen.dart)
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart)

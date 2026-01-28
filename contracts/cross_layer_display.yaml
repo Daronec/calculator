@@ -1,0 +1,98 @@
+name: cross_layer_display
+
+description: >
+  Критический контракт, гарантирующий что отображаемое значение = результат Engine
+  без искажений, форматных багов, unit-ошибок и "магии UI".
+  
+  Это вершина всей причинной цепочки:
+  То, что увидел пользователь = то, что посчитал Engine.
+
+# Причинно-следственные правила
+causal_rules:
+  - id: DISPLAYED_VALUE_EQUALS_ENGINE_OUTPUT
+    description: >
+      Главный результат на экране является прямым отображением результата Engine.
+      Единственные допустимые преобразования:
+      - unit conversion (SI → displayUnit)
+      - formatting (округление, строка)
+      
+      Формула: DisplayedValue = format(UnitConversion.fromSI(EngineResult.valueSI, State.resultUnit))
+    when:
+      engine_result: SUCCESS
+    then:
+      displayed_value:
+        equals:
+          source: engine.valueSI
+          transform:
+            - unit_conversion
+            - formatting
+
+  - id: NO_ADDITIONAL_MATH_IN_WM_OR_UI
+    description: >
+      WM и UI НЕ должны изменять числовое значение результата,
+      кроме unit conversion и formatting.
+      Запрещена любая арифметика после Engine.
+    when:
+      layer: WM_OR_UI
+    then:
+      arithmetic_operations:
+        forbidden: true
+      allowed_operations:
+        - unit_conversion
+        - formatting
+
+  - id: DISPLAY_UNIT_DEFINED_BY_STATE
+    description: >
+      Единица отображения должна браться ТОЛЬКО из CalculatorState.resultUnit.
+      Никакие другие источники единиц не допускаются.
+    when:
+      display_update: true
+    then:
+      unit_source:
+        must_be: State.resultUnit
+
+  - id: NO_RECOMPUTATION_OF_RESULT
+    description: >
+      Результат Engine НЕ должен пересчитываться в WM или UI.
+      Используется ТОЛЬКО значение из CalculationResult.valueSI.
+    when:
+      layer: WM_OR_UI
+    then:
+      recomputation:
+        forbidden: true
+
+  - id: FORMATTING_ONLY_AFTER_CONVERSION
+    description: >
+      Форматирование должно применяться ТОЛЬКО после unit conversion.
+      Нельзя форматировать SI значение напрямую.
+    when:
+      formatting: true
+    then:
+      order:
+        - unit_conversion
+        - formatting
+
+# Запрещенные паттерны
+forbidden:
+  - arithmetic_in_display
+  - arithmetic_in_wm_after_engine
+  - recomputation_of_result
+  - unit_from_wrong_source
+  - formatting_before_conversion
+
+# Требуемые поведения
+required_behaviors:
+  - displayed_value_equals_engine_output
+  - unit_conversion_before_formatting
+  - unit_from_state_only
+  - no_math_after_engine
+
+# Формальная формула (канон)
+formula: |
+  DisplayedValue = format(
+    UnitConversion.fromSI(
+      EngineResult.valueSI,
+      State.resultUnit
+    )
+  )
+

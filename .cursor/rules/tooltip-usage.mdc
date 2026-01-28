@@ -1,0 +1,58 @@
+---
+description: Использование подсказок для улучшения UX
+---
+
+# Использование подсказок (Tooltips)
+
+## Назначение
+`AppTooltipWidget` помогает пользователям понимать сложные формулы и интерфейс.
+
+## Применение
+Используйте подсказки для:
+
+### Формул расчетов
+```dart
+AppTooltipWidget(
+  message: 'L - расход воздуха (м³/ч)\n'
+      'n - кратность воздухообмена (1/ч)\n'
+      'V - объем помещения (м³)\n'
+      'N - количество людей\n'
+      'L_чел - норма воздуха на человека (м³/ч)',
+  child: const Text(
+    'L = n × V (по кратности) или L = N × L_чел (по людям)',
+    style: TextStyle(
+      fontSize: 16,
+      fontWeight: FontWeight.bold,
+      color: Colors.deepPurple,
+    ),
+  ),
+),
+```
+
+### Сложных интерфейсных элементов
+```dart
+AppTooltipWidget(
+  message: 'Этот параметр влияет на точность расчета',
+  child: IconButton(
+    icon: Icon(Icons.help_outline),
+    onPressed: () {},
+  ),
+),
+```
+
+## Лучшие практики
+
+### Содержание сообщений
+- Объясняйте каждую переменную в формуле
+- Используйте единицы измерения
+- Пишите кратко и понятно
+- Разделяйте пункты переносами строк (`\n`)
+
+### Стилизация
+- Обертывайте в подсказки только важные элементы
+- Не злоупотребляйте - используйте для сложных концепций
+- Сохраняйте стиль оригинального элемента
+
+## Примеры из проекта
+- [formula_display.dart](mdc:lib/features/calculations/presentation/widgets/formula_display.dart)
+- [hvac_exhaust_fan_by_room_size_screen.dart](mdc:lib/features/calculations/presentation/screens/hvac_exhaust_fan_by_room_size/hvac_exhaust_fan_by_room_size_screen.dart)

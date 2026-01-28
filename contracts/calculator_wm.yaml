@@ -1,0 +1,91 @@
+name: calculator_wm
+
+# Состояния WM (FSM)
+states:
+  - IDLE
+  - EDITING
+  - READY
+  - CALCULATING
+  - ERROR
+
+# Намерения (Intent) - что пользователь хочет сделать
+intents:
+  - DIGIT
+  - CLEAR
+  - EQUALS
+  - DELETE
+  - CHANGE_MODE
+  - CHANGE_INPUT_UNIT
+  - CHANGE_PIPE
+  - CHANGE_FITTINGS
+  - ADD_FUNCTION
+  - ADD_CONSTANT
+  - MEMORY_OPERATION
+
+# Эффекты (Effect) - что должно произойти в результате
+effects:
+  - CALCULATE
+  - UPDATE_DISPLAY
+  - SHOW_ERROR
+  - CLEAR_DISPLAY
+  - NAVIGATE
+  - UPDATE_STATE
+
+# Правила контракта WM
+rules:
+  - id: CALCULATION_ONLY_AFTER_EQUALS
+    description: >
+      CALCULATE effect must be emitted only after EQUALS intent.
+      WM must not trigger calculation without explicit EQUALS intent.
+
+  - id: NO_SIDE_EFFECTS_IN_WM
+    description: >
+      WM must not perform IO, rendering, or calculations directly.
+      WM only emits Effects, which are handled by external handlers.
+
+  - id: STATE_MUTATION_ONLY_IN_WM
+    description: >
+      State can be mutated only inside WM.
+      External code must not mutate WM state directly.
+
+  - id: NO_CALCULATION_WHEN_ERROR
+    description: >
+      EQUALS intent in ERROR state must not trigger calculation.
+      Error state must be cleared first (via CLEAR intent).
+
+  - id: ONE_CALCULATION_PER_EQUALS
+    description: >
+      Each EQUALS intent produces exactly one CALCULATE effect.
+      Multiple EQUALS in a row must not produce multiple calculations.
+
+  - id: NO_DIRECT_ENGINE_CALLS
+    description: >
+      WM must not call engine.calculate() directly.
+      All calculations must go through Effects.
+
+  - id: NO_DIRECT_DISPLAY_UPDATES
+    description: >
+      WM must not update display directly (e.g., display.update()).
+      Display updates must go through Effects.
+
+  - id: INTENT_FIRST_API
+    description: >
+      WM must use Intent-first API.
+      All user actions must be converted to Intents before processing.
+
+# Запрещенные паттерны в WM
+forbidden_patterns:
+  - "engine.calculate("
+  - "display.update("
+  - "setState("
+  - "Navigator.of("
+  - "context.read<"
+  - "context.watch<"
+
+# Требуемые поведения
+required_behaviors:
+  - intent_based_api
+  - effect_emission
+  - state_machine_transitions
+  - no_direct_service_calls
+

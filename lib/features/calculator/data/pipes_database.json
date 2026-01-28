@@ -1,0 +1,296 @@
+{
+  "STEEL": {
+    "0.5": {
+      "nominalInch": 0.5,
+      "odInch": 0.84,
+      "idInch": 0.622,
+      "thkInch": 0.109,
+      "poundPerFoot": 0.85,
+      "areaSqInch": 0.304
+    },
+    "0.75": {
+      "nominalInch": 0.75,
+      "odInch": 1.05,
+      "idInch": 0.824,
+      "thkInch": 0.113,
+      "poundPerFoot": 1.13,
+      "areaSqInch": 0.533
+    },
+    "1.0": {
+      "nominalInch": 1.0,
+      "odInch": 1.315,
+      "idInch": 1.049,
+      "thkInch": 0.133,
+      "poundPerFoot": 1.68,
+      "areaSqInch": 0.864
+    },
+    "1.25": {
+      "nominalInch": 1.25,
+      "odInch": 1.66,
+      "idInch": 1.38,
+      "thkInch": 0.14,
+      "poundPerFoot": 2.27,
+      "areaSqInch": 1.496
+    },
+    "1.5": {
+      "nominalInch": 1.5,
+      "odInch": 1.9,
+      "idInch": 1.61,
+      "thkInch": 0.145,
+      "poundPerFoot": 2.72,
+      "areaSqInch": 2.036
+    },
+    "2.0": {
+      "nominalInch": 2.0,
+      "odInch": 2.375,
+      "idInch": 2.067,
+      "thkInch": 0.154,
+      "poundPerFoot": 3.65,
+      "areaSqInch": 3.355
+    },
+    "2.5": {
+      "nominalInch": 2.5,
+      "odInch": 2.875,
+      "idInch": 2.469,
+      "thkInch": 0.203,
+      "poundPerFoot": 5.79,
+      "areaSqInch": 4.788
+    },
+    "3.0": {
+      "nominalInch": 3.0,
+      "odInch": 3.5,
+      "idInch": 2.9,
+      "thkInch": 0.3,
+      "poundPerFoot": 10.25,
+      "areaSqInch": 6.605
+    },
+    "4.0": {
+      "nominalInch": 4.0,
+      "odInch": 4.5,
+      "idInch": 3.826,
+      "thkInch": 0.337,
+      "poundPerFoot": 14.62,
+      "areaSqInch": 11.5
+    },
+    "6.0": {
+      "nominalInch": 6.0,
+      "odInch": 6.625,
+      "idInch": 5.761,
+      "thkInch": 0.432,
+      "poundPerFoot": 28.57,
+      "areaSqInch": 26.05
+    },
+    "8.0": {
+      "nominalInch": 8.0,
+      "odInch": 8.625,
+      "idInch": 7.625,
+      "thkInch": 0.5,
+      "poundPerFoot": 28.6,
+      "areaSqInch": 45.6
+    },
+    "10.0": {
+      "nominalInch": 10.0,
+      "odInch": 10.75,
+      "idInch": 10.02,
+      "thkInch": 0.365,
+      "poundPerFoot": 40.48,
+      "areaSqInch": 78.85
+    },
+    "12.0": {
+      "nominalInch": 12.0,
+      "odInch": 12.75,
+      "idInch": 12.0,
+      "thkInch": 0.375,
+      "poundPerFoot": 49.56,
+      "areaSqInch": 113.1
+    },
+    "14.0": {
+      "nominalInch": 14.0,
+      "odInch": 14.0,
+      "idInch": 13.25,
+      "thkInch": 0.375,
+      "poundPerFoot": 63.3,
+      "areaSqInch": 137.9
+    },
+    "16.0": {
+      "nominalInch": 16.0,
+      "odInch": 16.0,
+      "idInch": 15.25,
+      "thkInch": 0.375,
+      "poundPerFoot": 84.0,
+      "areaSqInch": 182.7
+    },
+    "18.0": {
+      "nominalInch": 18.0,
+      "odInch": 18.0,
+      "idInch": 17.25,
+      "thkInch": 0.375,
+      "poundPerFoot": 106.0,
+      "areaSqInch": 233.7
+    },
+    "20.0": {
+      "nominalInch": 20.0,
+      "odInch": 20.0,
+      "idInch": 19.25,
+      "thkInch": 0.375,
+      "poundPerFoot": 128.0,
+      "areaSqInch": 290.9
+    },
+    "24.0": {
+      "nominalInch": 24.0,
+      "odInch": 24.0,
+      "idInch": 23.25,
+      "thkInch": 0.375,
+      "poundPerFoot": 150.0,
+      "areaSqInch": 424.5
+    },
+    "30.0": {
+      "nominalInch": 30.0,
+      "odInch": 30.0,
+      "idInch": 29.0,
+      "thkInch": 0.5,
+      "poundPerFoot": 200.0,
+      "areaSqInch": 660.5
+    },
+    "36.0": {
+      "nominalInch": 36.0,
+      "odInch": 36.0,
+      "idInch": 35.0,
+      "thkInch": 0.5,
+      "poundPerFoot": 240.0,
+      "areaSqInch": 962.1
+    },
+    "42.0": {
+      "nominalInch": 42.0,
+      "odInch": 42.0,
+      "idInch": 40.75,
+      "thkInch": 0.625,
+      "poundPerFoot": 350.0,
+      "areaSqInch": 1303.7
+    },
+    "48.0": {
+      "nominalInch": 48.0,
+      "odInch": 48.0,
+      "idInch": 46.5,
+      "thkInch": 0.75,
+      "poundPerFoot": 500.0,
+      "areaSqInch": 1697.2
+    }
+  },
+  "COPPER": {
+    "0.5": {
+      "nominalInch": 0.5,
+      "odInch": 0.625,
+      "idInch": 0.545,
+      "thkInch": 0.04,
+      "poundPerFoot": 0.27,
+      "areaSqInch": 0.233
+    },
+    "0.75": {
+      "nominalInch": 0.75,
+      "odInch": 0.875,
+      "idInch": 0.785,
+      "thkInch": 0.045,
+      "poundPerFoot": 0.42,
+      "areaSqInch": 0.484
+    },
+    "1.0": {
+      "nominalInch": 1.0,
+      "odInch": 1.125,
+      "idInch": 1.025,
+      "thkInch": 0.050,
+      "poundPerFoot": 0.57,
+      "areaSqInch": 0.825
+    },
+    "1.25": {
+      "nominalInch": 1.25,
+      "odInch": 1.375,
+      "idInch": 1.265,
+      "thkInch": 0.055,
+      "poundPerFoot": 0.76,
+      "areaSqInch": 1.256
+    },
+    "1.5": {
+      "nominalInch": 1.5,
+      "odInch": 1.625,
+      "idInch": 1.505,
+      "thkInch": 0.06,
+      "poundPerFoot": 0.98,
+      "areaSqInch": 1.778
+    },
+    "2.0": {
+      "nominalInch": 2.0,
+      "odInch": 2.125,
+      "idInch": 1.985,
+      "thkInch": 0.07,
+      "poundPerFoot": 1.36,
+      "areaSqInch": 3.094
+    }
+  },
+  "PVC": {
+    "0.5": {
+      "nominalInch": 0.5,
+      "odInch": 0.84,
+      "idInch": 0.622,
+      "thkInch": 0.109,
+      "poundPerFoot": 0.18,
+      "areaSqInch": 0.304
+    },
+    "0.75": {
+      "nominalInch": 0.75,
+      "odInch": 1.05,
+      "idInch": 0.824,
+      "thkInch": 0.113,
+      "poundPerFoot": 0.24,
+      "areaSqInch": 0.533
+    },
+    "1.0": {
+      "nominalInch": 1.0,
+      "odInch": 1.315,
+      "idInch": 1.049,
+      "thkInch": 0.133,
+      "poundPerFoot": 0.34,
+      "areaSqInch": 0.864
+    },
+    "1.25": {
+      "nominalInch": 1.25,
+      "odInch": 1.66,
+      "idInch": 1.38,
+      "thkInch": 0.14,
+      "poundPerFoot": 0.47,
+      "areaSqInch": 1.496
+    },
+    "1.5": {
+      "nominalInch": 1.5,
+      "odInch": 1.9,
+      "idInch": 1.61,
+      "thkInch": 0.145,
+      "poundPerFoot": 0.56,
+      "areaSqInch": 2.036
+    },
+    "2.0": {
+      "nominalInch": 2.0,
+      "odInch": 2.375,
+      "idInch": 2.067,
+      "thkInch": 0.154,
+      "poundPerFoot": 0.66,
+      "areaSqInch": 3.355
+    },
+    "3.0": {
+      "nominalInch": 3.0,
+      "odInch": 3.5,
+      "idInch": 2.9,
+      "thkInch": 0.3,
+      "poundPerFoot": 1.89,
+      "areaSqInch": 6.605
+    },
+    "4.0": {
+      "nominalInch": 4.0,
+      "odInch": 4.5,
+      "idInch": 3.826,
+      "thkInch": 0.337,
+      "poundPerFoot": 3.17,
+      "areaSqInch": 11.5
+    }
+  }
+}

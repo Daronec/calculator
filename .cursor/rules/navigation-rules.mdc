@@ -1,0 +1,37 @@
+---
+globs: lib/features/navigation/**/*.dart,lib/features/**/presentation/**/*.dart
+---
+
+# Правила навигации
+
+## AutoRoute конфигурация
+- Используйте `@RoutePage()` для экранов
+- Определяйте маршруты в [app_router.dart](mdc:lib/features/navigation/app_router.dart)
+- Генерируйте роуты командой `dart run build_runner build`
+
+## Навигация в WidgetModel
+```dart
+@override
+void onNavigatePressed() {
+  context.router.push(SomeRoute());
+}
+```
+
+## Flow классы
+Flow классы должны реализовывать `AutoRouteWrapper`:
+```dart
+@RoutePage()
+class FeatureFlow extends StatelessWidget implements AutoRouteWrapper {
+  @override
+  Widget wrappedRoute(BuildContext context) {
+    return Provider<IFeatureScope>(
+      create: FeatureScope.create,
+      child: this,
+    );
+  }
+}
+```
+
+## Примеры
+- [calculator_flow.dart](mdc:lib/features/calculator/presentation/calculator_flow.dart)
+- [app_router.dart](mdc:lib/features/navigation/app_router.dart)

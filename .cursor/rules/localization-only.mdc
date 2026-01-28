@@ -1,0 +1,103 @@
+---
+description: Локализация - только через l10n
+---
+
+# 🧾 Cursor Rule — Localization Only (v1)
+
+### 📌 Назначение
+
+Запретить добавление **любого пользовательского текста напрямую в код**
+(Labels, titles, hints, errors, buttons).
+
+---
+
+## ❌ ЗАПРЕЩЕНО
+
+```dart
+Text('Voltage');
+Text('Введите напряжение');
+Text('Calculation error');
+AppBar(title: Text('Electrical calculations'));
+```
+
+```dart
+hintText: 'Enter value'
+labelText: 'Power'
+```
+
+---
+
+## ✅ РАЗРЕШЕНО
+
+```dart
+Text(context.l10n.voltage);
+Text(context.l10n.enterVoltage);
+```
+
+```dart
+hintText: context.l10n.enterValue,
+labelText: context.l10n.power,
+```
+
+---
+
+## 🧱 Обязательные требования
+
+### 1️⃣ Любой текст — только через l10n
+
+* UI
+* ошибки
+* пустые состояния
+* заголовки
+* кнопки
+
+---
+
+### 2️⃣ Новая строка → обязательно в ARB
+
+```json
+{
+  "voltage": "Voltage",
+  "enterVoltage": "Enter voltage"
+}
+```
+
+---
+
+### 3️⃣ Имена ключей
+
+* `camelCase`
+* **без UI-контекста** в имени
+
+❌ `voltageLabelText`
+✅ `voltage`
+
+---
+
+### 4️⃣ Исключения (разрешены)
+
+Только:
+
+* математические символы: `+ - × ÷`
+* единицы измерения: `V`, `A`, `kW`
+* формулы
+
+```dart
+Text('×');
+Text('V');
+```
+
+---
+
+## 🧪 Cursor Enforcement (инструкция Cursor)
+
+> **If you need to add text to UI, always check if localization key exists.
+> If not — create localization key first.
+> Never hardcode user-facing strings.**
+
+---
+
+## 🧠 Cursor Hint (короткая версия)
+
+> ❗ All user-facing strings must come from localization (`l10n`).
+> ❗ Hardcoded UI text is forbidden.

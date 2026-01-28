@@ -1,0 +1,239 @@
+---
+description: Архитектурные паттерны и принципы проекта
+---
+
+# Архитектурные паттерны
+
+## Clean Architecture
+
+### Слои архитектуры
+```
+Presentation Layer (UI)
+    ↓
+Domain Layer (Business Logic)
+    ↓
+Data Layer (Repositories, Services)
+```
+
+### Структура фичи
+```
+lib/features/{feature}/
+├── data/           # Data Layer
+│   ├── repositories/
+│   └── converters/
+├── domain/         # Domain Layer
+│   ├── entities/
+│   ├── repositories/
+│   └── services/
+├── di/             # Dependency Injection
+│   └── {feature}_scope.dart
+└── presentation/   # Presentation Layer
+    ├── {feature}_flow.dart
+    └── screens/
+        └── {screen}/
+            ├── {screen}_screen.dart
+            ├── {screen}_wm.dart
+            ├── {screen}_model.dart
+            └── widgets/
+```
+
+## WidgetModel Pattern (Elementary)
+
+### Базовый WidgetModel
+```dart
+abstract interface class IBaseWidgetModel {
+  BuildContext get context;
+  SnackQueueController get snackController;
+  void onErrorHandle(Object error, StackTrace stackTrace);
+}
+```
+
+### Реализация WidgetModel
+```dart
+final class MyWM extends BaseWidgetModel<MyScreen, MyModel> implements IMyWM {
+  @override
+  late final ValueNotifier<String> data = ValueNotifier<String>('');
+
+  @override
+  void initWidgetModel() {
+    super.initWidgetModel();
+    // Инициализация
+  }
+
+  @override
+  void dispose() {
+    data.dispose();
+    super.dispose();
+  }
+}
+```
+
+## ValueNotifier Pattern
+
+### Принципы использования
+- **ВСЕ изменяемые данные должны быть ValueNotifier**
+- Использовать `ValueListenableBuilder` для реактивности UI
+- Правильно управлять жизненным циклом (dispose)
+
+### Примеры
+```dart
+// В WidgetModel
+late final ValueNotifier<String> expression = ValueNotifier<String>('');
+late final ValueNotifier<String> result = ValueNotifier<String>('0');
+late final ValueNotifier<bool> isCalculating = ValueNotifier<bool>(false);
+
+@override
+void dispose() {
+  expression.dispose();
+  result.dispose();
+  isCalculating.dispose();
+  super.dispose();
+}
+```
+
+```dart
+// В UI
+ValueListenableBuilder<String>(
+  valueListenable: wm.expression,
+  builder: (context, expression, child) {
+    return Text(expression);
+  },
+)
+```
+
+## Repository Pattern
+
+### Интерфейс репозитория
+```dart
+abstract interface class IMyRepository {
+  Future<List<MyEntity>> getAll();
+  Future<MyEntity?> getById(String id);
+  Future<void> save(MyEntity entity);
+  Future<void> delete(String id);
+}
+```
+
+### Реализация репозитория
+```dart
+final class MyRepositoryImpl implements IMyRepository {
+  final SharedPreferences _prefs;
+
+  MyRepositoryImpl(this._prefs);
+
+  @override
+  Future<List<MyEntity>> getAll() async {
+    // Реализация
+  }
+}
+```
+
+## Dependency Injection
+
+### Scope Pattern
+```dart
+abstract interface class IMyScope {
+  IMyRepository get repository;
+}
+
+final class MyScope implements IMyScope, DisposableObject {
+  @override
+  final IMyRepository repository;
+
+  MyScope({required this.repository});
+
+  @override
+  void dispose() {
+    // Очистка ресурсов
+  }
+}
+```
+
+### Factory для WidgetModel
+```dart
+MyWM defaultMyWMFactory(BuildContext context) {
+  final scope = context.read<IMyScope>();
+  final snackController = SnackQueueProvider.of(context);
+
+  return MyWM(
+    MyModel(repository: scope.repository),
+    snackController: snackController,
+  );
+}
+```
+
+## Navigation Pattern
+
+### AutoRoute конфигурация
+```dart
+@AutoRouterConfig(replaceInRouteName: 'Flow|Screen|Widget,Route')
+abstract class AppRouter extends _$AppRouter {
+  @override
+  RouteType get defaultRouteType => const RouteType.material();
+}
+```
+
+### Flow классы
+```dart
+@RoutePage()
+class MyFlow extends StatelessWidget implements AutoRouteWrapper {
+  @override
+  Widget wrappedRoute(BuildContext context) {
+    return Provider<IMyScope>(
+      create: MyScope.create,
+      child: this,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const AutoRouter();
+  }
+}
+```
+
+## UI Patterns
+
+### BaseWidget
+```dart
+abstract class BaseWidget<T extends IBaseWidgetModel> extends ElementaryWidget<T> {
+  @override
+  Widget build(T wm) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth > 600) {
+          return buildDesktop(wm);
+        } else {
+          return buildMobile(wm);
+        }
+      },
+    );
+  }
+
+  Widget buildMobile(T wm);
+  Widget buildDesktop(T wm);
+}
+```
+
+### SafeArea для мобильных
+```dart
+@override
+Widget buildMobile(IMyWM wm) {
+  return SafeArea(
+    child: Scaffold(
+      // UI код
+    ),
+  );
+}
+```
+
+## Примеры из проекта
+
+### Правильная архитектура
+- [CalculatorWM](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart) - WidgetModel с ValueNotifier
+- [NotebookWM](mdc:lib/features/notebook/presentation/screens/notebook/notebook_wm.dart) - Repository pattern
+- [CalculatorScope](mdc:lib/features/calculator/di/calculator_scope.dart) - DI через Scope
+- [AppRouter](mdc:lib/features/navigation/app_router.dart) - Navigation pattern
+
+### Правильная структура
+- [CalculatorScreen](mdc:lib/features/calculator/presentation/screens/calculator/calculator_screen.dart) - BaseWidget
+- [NotebookScreen](mdc:lib/features/notebook/presentation/screens/notebook/notebook_screen.dart) - Widget composition

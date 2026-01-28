@@ -1,0 +1,136 @@
+name: behavioral
+
+description: >
+  Behavioral contracts extracted from Pipe Trades Pro™ User's Guide (Model 4095).
+  These contracts describe behavior, not UI layout.
+  If application behavior contradicts these rules, it is considered a bug
+  unless explicitly documented otherwise.
+
+# Behavioral Contracts — формальные правила поведения
+# Основаны на оригинальном мануале Pipe Trades Pro™
+
+# 1️⃣ INPUT ORDER CONTRACT
+invariants:
+  - id: BC_1_1_NUMERIC_FIRST
+    description: >
+      All numeric values are entered before applying a function.
+      Pattern: [number] → [function]
+      Forbidden: [function] → [number]
+      Applies to: arithmetic, trigonometry, hydraulics, secondary functions
+
+  - id: BC_1_2_NO_IMPLICIT_PARAMETERS
+    description: >
+      A numeric value must never be implicitly assigned to a parameter
+      without an active mode or explicit function.
+      Meaning comes from: current mode, pressed function, not from guessing
+
+# 2️⃣ CONVERSION & SECONDARY FUNCTIONS CONTRACT
+  - id: BC_2_1_CONV_IS_MANDATORY
+    description: >
+      All secondary functions require explicit activation via Conv.
+      Pattern: [number] → [Conv] → [Secondary Function]
+      Applies to: Velocity, Area, Volume, Trigonometric inverses, any non-primary function
+
+  - id: BC_2_2_CONV_DOES_NOT_COMPUTE
+    description: >
+      Conv switches interpretation mode only.
+      It must not trigger calculation.
+
+# 3️⃣ MODE-DRIVEN INTERPRETATION CONTRACT
+  - id: BC_3_1_MODE_DEFINES_MEANING
+    description: >
+      The same numeric input may represent different physical quantities
+      depending on the active mode.
+      Examples: Length mode → length, Hydraulics mode → system parameter,
+      Trigonometry mode → angle
+
+  - id: BC_3_2_MODE_IS_EXPLICIT_STATE
+    description: >
+      Current mode is a first-class state and must be:
+      explicit, deterministic, visible to the system logic
+
+# 4️⃣ CALCULATION TRIGGER CONTRACT
+  - id: BC_4_1_EQUALS_IS_ONLY_TRIGGER
+    description: >
+      No calculation occurs until [=] is pressed.
+      Forbidden: auto-calculation, calculation on parameter entry,
+      calculation on Conv
+
+  - id: BC_4_2_ONE_EQUALS_ONE_CALCULATION
+    description: >
+      Each [=] press produces exactly one calculation.
+
+# 5️⃣ MAIN VS SECONDARY DISPLAY CONTRACT
+  - id: BC_5_1_MAIN_DISPLAY_FINAL_ANSWER
+    description: >
+      Main display shows only the final numeric result.
+      Must be: numeric, single value, final answer
+
+  - id: BC_5_2_CONTEXT_NEVER_REPLACES_MAIN
+    description: >
+      Contextual data must never appear in the main display.
+      Context includes: pipe material, pipe size, velocity, Reynolds number,
+      flow regime, friction factor
+
+  - id: BC_5_3_DERIVED_IS_INFORMATIONAL_ONLY
+    description: >
+      Derived values: explain the result, do not alter the result,
+      never replace the result
+
+# 6️⃣ ERROR HANDLING CONTRACT
+  - id: BC_6_1_ERROR_REPLACES_RESULT
+    description: >
+      When an error occurs: main display shows error,
+      secondary/context is cleared
+
+  - id: BC_6_2_NO_PARTIAL_RESULTS
+    description: >
+      No partial or approximate results may be shown on error.
+
+# 7️⃣ HYDRAULICS CALCULATION CONTRACT
+  - id: BC_7_1_REGIME_DETERMINED_BY_REYNOLDS
+    description: >
+      Flow regime is determined only by Reynolds number.
+
+  - id: BC_7_2_CORRECT_FORMULA_PER_REGIME
+    description: >
+      Laminar flow → laminar formulas only.
+      Turbulent flow → friction factor required.
+      No mixing of regimes.
+
+  - id: BC_7_3_MATERIAL_AFFECTS_ROUGHNESS_ONLY
+    description: >
+      Pipe material affects: roughness, friction factor.
+      It must not: directly alter velocity, override physical formulas.
+
+# 8️⃣ DETERMINISM CONTRACT
+  - id: BC_8_1_SAME_INPUT_SAME_OUTPUT
+    description: >
+      For identical inputs and mode, result must be identical.
+      Forbidden: randomness, time-based logic, hidden state
+
+# 9️⃣ VISIBILITY CONTRACT
+  - id: BC_9_1_USER_ACTIONS_OBSERVABLE
+    description: >
+      Every meaningful user action: corresponds to a button press,
+      produces a visible system reaction, can be tested manually
+
+# 🔟 NON-GOALS (IMPORTANT)
+  - id: BC_10_1_NOT_A_SPREADSHEET
+    description: >
+      The calculator is not required to: auto-update,
+      recompute on every change, behave like a live model
+
+# Canonical Summary
+summary: |
+  - Numbers first
+  - Conv is explicit
+  - Mode defines meaning
+  - Equals triggers calculation
+  - One equals = one calculation
+  - Main = answer
+  - Secondary = explanation
+  - Derived never replace result
+  - Errors are explicit
+  - Behavior is deterministic
+

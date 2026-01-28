@@ -1,0 +1,159 @@
+# =========================================================
+# STRICT ARCHITECTURE RULES — AUTO-REJECT ENABLED
+# =========================================================
+# This file enforces HARD architectural constraints.
+# Any violation MUST be rejected, not fixed or suggested.
+#
+# Target stack:
+# - Flutter
+# - WM / Controller-based architecture
+# - Voice-first / offline-first editor
+#
+# =========================================================
+
+
+# ---------------------------------------------------------
+# 1. HARD BAN: StatefulWidget (ZERO TOLERANCE)
+# ---------------------------------------------------------
+
+AUTO-REJECT IF ANY OF THE FOLLOWING APPEARS:
+- StatefulWidget
+- extends StatefulWidget
+- State<
+- setState(
+- initState(
+- dispose(
+- didUpdateWidget(
+- didChangeDependencies(
+- WidgetsBindingObserver
+- AutomaticKeepAliveClientMixin
+
+EXPLANATION:
+StatefulWidget is a forbidden abstraction in this project.
+Any suggestion or generation involving it MUST be rejected.
+
+REQUIRED RESPONSE:
+"StatefulWidget is forbidden. Move all state and lifecycle logic to WM or Controller."
+
+# ---------------------------------------------------------
+# 2. HARD BAN: STATE OR BEHAVIOR INSIDE WIDGETS
+# ---------------------------------------------------------
+
+AUTO-REJECT IF A WIDGET:
+- Creates TextEditingController
+- Creates ScrollController
+- Creates FocusNode
+- Owns any Timer
+- Subscribes to streams
+- Handles async logic
+- Handles platform or network logic
+- Uses postFrameCallback with behavior
+
+EXAMPLES (AUTO-REJECT):
+
+class Editor extends StatelessWidget {
+  final controller = TextEditingController(); // ❌
+}
+
+class Screen extends StatelessWidget {
+  void _scroll() {
+    WidgetsBinding.instance.addPostFrameCallback(...); // ❌
+  }
+}
+
+REQUIRED RESPONSE:
+"Widgets must be pure UI. Move this logic to WM / Controller."
+
+# ---------------------------------------------------------
+# 3. HARD BAN: LIFECYCLE LOGIC IN UI
+# ---------------------------------------------------------
+
+AUTO-REJECT IF ANY OF THE FOLLOWING IS SUGGESTED:
+- initState()
+- dispose()
+- didChangeAppLifecycleState
+- build-time side effects
+- Widget lifecycle used as control flow
+
+RULE:
+Widget lifecycle MUST NOT be used to control logic.
+Lifecycle belongs to Controllers / Services.
+
+REQUIRED RESPONSE:
+"Lifecycle logic is forbidden in widgets. Use WM / Controller lifecycle."
+
+# ---------------------------------------------------------
+# 4. HARD BAN: CURSOR / SCROLL / FOCUS LOGIC IN WIDGETS
+# ---------------------------------------------------------
+
+AUTO-REJECT IF A WIDGET:
+- Calculates cursor position
+- Scrolls programmatically
+- Anchors cursor
+- Adjusts focus
+- Owns scroll or focus logic
+
+EXAMPLES (AUTO-REJECT):
+
+Scrollable.ensureVisible(context); // ❌ in widget
+scrollController.animateTo(...);   // ❌ in widget
+
+RULE:
+Cursor and scroll behavior MUST live outside widgets.
+
+REQUIRED RESPONSE:
+"Cursor/scroll logic must live in WM or a dedicated service."
+
+# ---------------------------------------------------------
+# 5. HARD BAN: BUSINESS OR DOMAIN LOGIC IN UI
+# ---------------------------------------------------------
+
+AUTO-REJECT IF UI CODE:
+- Decides behavior
+- Contains branching business logic
+- Interprets domain state
+- Handles errors beyond display
+
+EXAMPLES (AUTO-REJECT):
+
+if (networkOffline) { useVosk(); } // ❌ in widget
+
+RULE:
+UI renders state, it does not decide behavior.
+
+REQUIRED RESPONSE:
+"Business logic must be moved to WM / Controller."
+
+# ---------------------------------------------------------
+# 6. ENFORCED STRUCTURE: WHAT IS ALLOWED
+# ---------------------------------------------------------
+
+ALLOWED IN WIDGETS:
+- StatelessWidget ONLY
+- Rendering based on provided state
+- Forwarding user actions to WM
+- Layout and styling
+- Keys and const objects
+
+ALLOWED OUTSIDE WIDGETS:
+- All state
+- All logic
+- All lifecycles
+- All async operations
+- All controllers
+
+# ---------------------------------------------------------
+# 7. IF UNSURE — DEFAULT TO REJECTION
+# ---------------------------------------------------------
+
+RULE:
+If there is any doubt whether logic belongs in a widget,
+AUTO-REJECT and require moving it to WM / Controller.
+
+# ---------------------------------------------------------
+# 8. CANONICAL ONE-LINER (ABSOLUTE)
+# ---------------------------------------------------------
+
+StatefulWidget is forbidden.
+Widgets are pure, stateless UI.
+All state and behavior live outside widgets.

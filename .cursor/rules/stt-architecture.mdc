@@ -1,0 +1,30 @@
+# Voice Input - Removed
+
+## ❗️ КРИТИЧЕСКОЕ ПРАВИЛО
+
+**Voice input intentionally removed.**
+
+Reasons:
+- Huawei devices without GMS
+- APK size constraints
+- Runtime download not allowed
+
+**Decision: product does NOT support voice input.**
+
+## Запрещено
+
+1. **НЕ ДОБАВЛЯТЬ** любые STT плагины
+2. **НЕ ДОБАВЛЯТЬ** Vosk, JNA, speech_to_text
+3. **НЕ ДОБАВЛЯТЬ** voice-related UI элементы
+4. **НЕ ДОБАВЛЯТЬ** разрешения RECORD_AUDIO
+
+## Архитектура
+
+Проект использует `NoSpeechService` как заглушку для обратной совместимости интерфейсов.
+
+Все voice-related файлы удалены:
+- Android плагины (VoskSpeechPlugin, SystemSpeechPlugin)
+- iOS плагины (VoskSpeechPlugin, SystemSpeechPlugin)
+- Dart сервисы (VoskSpeechService, SystemSpeechService)
+- UI элементы (VoiceInputButton, VoiceWaveform)
+- Assets (vosk models)

@@ -1,0 +1,19 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    public_member_api_docs: true
+
+analyzer:
+  exclude:
+    - lib/**/*.g.dart
+    - lib/assets/**
+    - tools/bricks/**/__brick__/**
+
+dart_code_metrics:
+  extends:
+    - analysis/all.yaml
+  rules:
+    # Добавлена возможность создания методов оканчивающихся на 'Factory' и 'Builder'.
+    - prefer-correct-callback-field-name:
+        name-pattern: "(^on[A-Z]+)|(^[a-zA-z]+Factory$)|(^[a-zA-z]+Builder$)"

@@ -1,0 +1,77 @@
+---
+alwaysApply: true
+---
+
+# Стиль кода и соглашения
+
+## Импорты
+Порядок импортов:
+1. Dart/Flutter импорты
+2. Сторонние пакеты
+3. Локальные импорты (относительные к lib/)
+
+## Документация
+- Используйте `/// {@template name.class}` для классов
+- Используйте `/// {@macro name.class}` для ссылок на шаблоны
+- Документируйте публичные методы и свойства
+
+## Именование
+
+### Основные правила
+- Файлы: snake_case
+- Классы: PascalCase
+- Методы и переменные: camelCase
+- Константы: UPPER_SNAKE_CASE
+
+### Строгий запрет snake_case для переменных
+
+**ОБЯЗАТЕЛЬНО**: Все переменные, параметры и локальные идентификаторы ДОЛЖНЫ использовать camelCase.
+
+**ЗАПРЕЩЕНО**: snake_case для переменных (например, `value_result`, `calc_value`, `final_result`).
+
+### Результаты вычислений
+
+Для результатов вычислений ВСЕГДА используйте camelCase с суффиксом "Result":
+
+**Правильно:**
+- `valueResult`
+- `calculationResult`
+- `finalResult`
+- `pressureLossResult`
+- `airFlowResult`
+
+**Неправильно:**
+- `value_result` ❌
+- `result_value` ❌
+- `calc_result` ❌
+- `resultCalc` ❌
+
+### Примеры преобразований
+
+Если имя естественно пишется в snake_case, ОБЯЗАТЕЛЬНО преобразуйте в camelCase:
+
+- `value_result` → `valueResult`
+- `calculation_value` → `calculationValue`
+- `final_result_value` → `finalResultValue`
+- `air_flow_result` → `airFlowResult`
+- `pressure_loss` → `pressureLoss`
+
+### Контекст Dart/Flutter
+
+Проект следует соглашениям Dart & Flutter:
+- `camelCase` для переменных, параметров, методов
+- `PascalCase` для классов и enums
+- `lowerCamelCase` для локальных значений
+
+**Никогда не генерируйте идентификаторы с подчеркиваниями (_) для переменных.**
+
+## Архитектурные паттерны
+- WidgetModel для бизнес-логики
+- Repository для работы с данными
+- Service для бизнес-логики
+- Entity для доменных объектов
+- Scope для DI
+
+## Примеры из проекта
+- [calculator_screen.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_screen.dart)
+- [base_widget_model.dart](mdc:lib/core/architecture/presentation/base_widget_model.dart)

@@ -1,0 +1,79 @@
+---
+description: Паттерны валидации полей ввода
+---
+
+# Паттерны валидации полей
+
+## Обязательная валидация
+Все поля ввода должны иметь валидацию для предотвращения ошибок пользователя.
+
+## Глобальные ключи
+Создавайте глобальные ключи для каждого поля с валидацией:
+
+```dart
+@override
+Widget buildMobile(IWidgetModel wm) {
+  // Глобальные ключи для валидации полей
+  final fieldKey = GlobalKey<FormFieldState<String>>();
+  
+  return SafeArea(
+    child: Scaffold(
+      body: Column(
+        children: [
+          AppTextField(
+            fieldKey: fieldKey,
+            controller: wm.controller,
+            validator: FillValidator(localizations),
+            // ... другие параметры
+          ),
+        ],
+      ),
+    ),
+  );
+}
+```
+
+## Типы валидаторов
+Используйте подходящие валидаторы из uikit:
+
+### FillValidator
+Проверяет, что поле заполнено:
+```dart
+validator: FillValidator(localizations),
+```
+
+### EmailValidator
+Проверяет корректность email:
+```dart
+validator: EmailValidator(localizations),
+```
+
+### MaxLengthValidator
+Ограничивает длину текста:
+```dart
+validator: MaxLengthValidator(localizations, maxLength: 100),
+```
+
+### MergedValidator
+Комбинирует несколько валидаторов:
+```dart
+validator: MergedValidator([
+  FillValidator(localizations),
+  MaxLengthValidator(localizations, maxLength: 50),
+]),
+```
+
+## Безопасность локализации
+Всегда передавайте `localizations` в валидаторы, а не `wm.l10n`:
+
+```dart
+// ❌ Неправильно - может вызвать ошибку
+validator: FillValidator(wm.l10n),
+
+// ✅ Правильно - безопасно
+validator: FillValidator(localizations),
+```
+
+## Примеры из проекта
+- [hvac_exhaust_fan_by_room_size_screen.dart](mdc:lib/features/calculations/presentation/screens/hvac_exhaust_fan_by_room_size/hvac_exhaust_fan_by_room_size_screen.dart)
+- [fill_validator.dart](mdc:lib/uikit/fields/validators/fill_validator.dart)

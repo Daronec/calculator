@@ -1,0 +1,106 @@
+name: wm_display_causal
+
+description: >
+  Критический контракт между WM и Display, гарантирующий причинно-следственную связь:
+  CALCULATE success → ровно один updateMainResult
+  CALCULATE failure → ровно один showError
+  Derived → только secondary, никогда main
+
+# Причинно-следственные правила
+causal_rules:
+  - id: CALCULATE_SUCCESS_UPDATES_MAIN_ONCE
+    description: >
+      Успешный расчет (CALCULATE effect с SUCCESS результатом) должен обновлять
+      главный результат ровно один раз через updateMainResult().
+      Не 0, не 2, а ровно 1.
+    when:
+      effect: CALCULATE
+      engine_result: SUCCESS
+    then:
+      display_call:
+        method: updateMainResult
+        exactly: 1
+
+  - id: CALCULATE_FAILURE_SHOWS_ERROR_ONCE
+    description: >
+      Неуспешный расчет (CALCULATE effect с FAILURE результатом) должен показывать
+      ошибку ровно один раз через showError().
+      Не 0, не 2, а ровно 1.
+    when:
+      effect: CALCULATE
+      engine_result: FAILURE
+    then:
+      display_call:
+        method: showError
+        exactly: 1
+
+  - id: DERIVED_ONLY_SECONDARY
+    description: >
+      Derived значения должны обновляться ТОЛЬКО через updateSecondaryValues().
+      Они НИКОГДА не должны попадать в main result через updateMainResult().
+    when:
+      derived_present: true
+    then:
+      display_call:
+        method: updateSecondaryValues
+        exactly: 1
+      forbidden_display_calls:
+        - updateMainResult
+
+  - id: PIPE_MATERIAL_NEVER_MAIN
+    description: >
+      Материал трубы (pipe material) - это контекст, а не результат расчета.
+      Он НИКОГДА не должен попадать в main result через updateMainResult().
+      Материал должен быть ТОЛЬКО в secondary/derived display.
+    when:
+      pipe_material_selected: true
+    then:
+      display_call:
+        method: updateSecondaryValues
+        exactly: 1
+      forbidden_display_calls:
+        - updateMainResult
+      forbidden_patterns:
+        - state.result.value = material
+        - setResult(material)
+        - updateMainResult(value: material)
+
+  - id: ERROR_CLEARS_DERIVED
+    description: >
+      При показе ошибки (showError) должны очищаться secondary значения
+      через clearSecondaryValues().
+    when:
+      display_call: showError
+    then:
+      display_call:
+        method: clearSecondaryValues
+        exactly: 1
+
+  - id: NO_MULTIPLE_MAIN_UPDATES
+    description: >
+      Главный результат не должен обновляться несколько раз за один расчет.
+      Один расчет = одно обновление main result.
+    when:
+      effect: CALCULATE
+    then:
+      display_call:
+        method: updateMainResult
+        max: 1
+
+# Запрещенные паттерны
+forbidden:
+  - multiple_main_updates
+  - derived_as_main
+  - pipe_material_in_main
+  - string_values_in_main_result
+  - ui_state_read
+  - direct_ui_rendering
+  - text_widget_in_wm
+
+# Требуемые поведения
+required_behaviors:
+  - one_main_update_per_calculation
+  - derived_always_secondary
+  - error_clears_derived
+  - display_updates_through_service_only
+

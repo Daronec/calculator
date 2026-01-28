@@ -1,0 +1,80 @@
+name: audit_trail
+
+description: >
+  Контракт для Audit Trail — журнала намерений и следствий.
+  Audit Trail фиксирует не "что произошло", а "почему и по какому контракту это произошло".
+
+# Инварианты Audit Trail
+invariants:
+  - id: NO_ORPHAN_EVENTS
+    description: >
+      Каждое событие должно иметь причину (causedBy).
+      Исключение: корневые события (causedBy = 'user').
+
+  - id: EFFECT_MUST_HAVE_INTENT
+    description: >
+      effectEmitted должен быть вызван intent событием.
+      Нет эффекта без намерения.
+
+  - id: ENGINE_CALL_MUST_HAVE_EFFECT
+    description: >
+      engineCall должен быть вызван CALCULATE effect.
+      Нет вызова Engine без Effect.
+
+  - id: DISPLAY_MUST_HAVE_ENGINE_RESULT
+    description: >
+      displayUpdate должен быть вызван engineResult событием.
+      Нет обновления Display без результата Engine.
+
+  - id: EVERY_EVENT_HAS_CONTRACT
+    description: >
+      Каждое событие должно быть связано с контрактом (contractId).
+      Нет событий без контракта.
+
+  - id: APPEND_ONLY
+    description: >
+      Audit Trail только добавляет события (append-only).
+      Нет update или delete операций.
+
+# Правила причинности
+causality_rules:
+  - id: INTENT_CAUSES_EFFECT
+    when:
+      event_type: effectEmitted
+    then:
+      must_have_cause:
+        event_type: intent
+        contract: EQUALS_TRIGGERS_ONE_CALCULATION
+
+  - id: EFFECT_CAUSES_ENGINE_CALL
+    when:
+      event_type: engineCall
+    then:
+      must_have_cause:
+        event_type: effectEmitted
+        name: CALCULATE
+        contract: CALCULATE_CALLS_ENGINE_ONCE
+
+  - id: ENGINE_RESULT_CAUSES_DISPLAY
+    when:
+      event_type: displayUpdate
+    then:
+      must_have_cause:
+        event_type: engineResult
+        contract: DISPLAYED_VALUE_EQUALS_ENGINE_OUTPUT
+
+# Запрещенные паттерны
+forbidden:
+  - orphan_events
+  - events_without_contract
+  - effect_without_intent
+  - engine_call_without_effect
+  - display_update_without_engine_result
+
+# Требуемые поведения
+required_behaviors:
+  - append_only_operations
+  - causality_tracking
+  - contract_linking
+  - deterministic_ordering
+

@@ -1,0 +1,57 @@
+---
+description: Правила отображения составных единиц измерения в калькуляторе
+globs: lib/features/calculator/presentation/widgets/composite_unit_display.dart,lib/features/calculator/presentation/screens/calculator/calculator_wm.dart
+---
+
+# Отображение составных единиц измерения
+
+## Архитектура отображения
+
+### CompositeUnitDisplay компонент
+- **Назначение**: Отображает только числовые значения (например, "19 - 2")
+- **НЕ отображает**: Единицы измерения ("Feet", "Inch") - они отображаются отдельно
+- **Поддерживает**: Дробные числа через `double inchValue`
+- **Регулярное выражение**: `(\d+(?:\.\d+)?)\s*\\frac\{(\d*)\}\{(\d*)\}` для парсинга дробных чисел
+
+### Единицы измерения
+- **leftUnitDisplay**: Отображает единицу для левого значения ("Feet")
+- **rightUnitDisplay**: Отображает единицу для правого значения ("Inch")
+- **Устанавливаются в**: `calculator_wm.dart` после вычисления результата
+
+## Критические правила
+
+### 1. Парсинг дробных чисел
+```dart
+// ПРАВИЛЬНО: Поддержка дробных чисел
+final fractionRegex = RegExp(r'(\d+(?:\.\d+)?)\s*\\frac\{(\d*)\}\{(\d*)\}');
+final inchValue = double.parse(inchValueStr);
+
+// НЕПРАВИЛЬНО: Только целые числа
+final fractionRegex = RegExp(r'(\d+)\s*\\frac\{(\d*)\}\{(\d*)\}');
+final inchValue = int.parse(inchValueStr);
+```
+
+### 2. Установка единиц измерения после вычисления
+```dart
+// ОБЯЗАТЕЛЬНО: Устанавливать единицы после вычисления результата
+if (resultFeet > 0 && resultInches > 0) {
+  leftUnitDisplay.value = 'Feet';
+  rightUnitDisplay.value = 'Inch';
+} else if (resultFeet > 0) {
+  leftUnitDisplay.value = 'Feet';
+  rightUnitDisplay.value = '';
+} else if (resultInches > 0) {
+  leftUnitDisplay.value = '';
+  rightUnitDisplay.value = 'Inch';
+}
+```
+
+### 3. Отображение в UI
+- **CompositeUnitDisplay**: Только числа
+- **leftUnitDisplay/rightUnitDisplay**: Только единицы измерения
+- **Stack в UI**: Позиционирует единицы под числами
+
+## Примеры из проекта
+- [composite_unit_display.dart](mdc:lib/features/calculator/presentation/widgets/composite_unit_display.dart)
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart)
+- [calculator_portrait_layout.dart](mdc:lib/features/calculator/presentation/widgets/calculator_portrait_layout.dart)

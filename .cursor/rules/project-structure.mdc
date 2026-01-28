@@ -1,0 +1,28 @@
+---
+alwaysApply: true
+---
+
+# Архитектура проекта инженерного калькулятора
+
+## Структура проекта
+Проект следует архитектуре Clean Architecture с разделением на слои:
+
+- `lib/config/` - Конфигурация приложения (environment, app_config)
+- `lib/core/` - Ядро приложения (архитектурные базовые классы)
+- `lib/features/` - Функциональные модули (calculator, navigation, app, theme_mode)
+- `lib/uikit/` - UI компоненты (кнопки, цвета, темы)
+- `lib/util/` - Утилиты (system_chrome_util, extensions)
+- `tools/bricks/` - Mason bricks для генерации кода
+
+## Основные файлы
+- [main.dart](mdc:lib/main.dart) - Точка входа приложения
+- [runner.dart](mdc:lib/runner.dart) - Инициализация приложения
+- [app_router.dart](mdc:lib/features/navigation/app_router.dart) - Навигация
+- [app_flow.dart](mdc:lib/features/app/app_flow.dart) - Главный поток приложения
+
+## Архитектурные принципы
+- Использование Elementary для WidgetModel паттерна
+- DI через Provider и Scope классы
+- AutoRoute для навигации
+- Mason для генерации кода фич
+- Clean Architecture с разделением на data/domain/presentation слои

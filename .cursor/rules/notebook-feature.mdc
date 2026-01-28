@@ -1,0 +1,160 @@
+---
+description: Архитектура и правила для фичи Notebook (блокнот)
+---
+
+# Фича Notebook (Блокнот)
+
+## Структура фичи
+
+```
+lib/features/notebook/
+├── data/
+│   └── repositories/
+│       └── notebook_repository_impl.dart
+├── di/
+│   └── notebook_scope.dart
+├── domain/
+│   ├── entities/
+│   │   └── note.dart
+│   └── repositories/
+│       └── i_notebook_repository.dart
+└── presentation/
+    ├── notebook_flow.dart
+    └── screens/
+        ├── notebook/
+        │   ├── notebook_screen.dart
+        │   ├── notebook_wm.dart
+        │   ├── notebook_model.dart
+        │   └── widgets/
+        │       ├── notebook_search_bar.dart
+        │       ├── notebook_notes_list.dart
+        │       ├── notebook_note_card.dart
+        │       └── notebook_delete_dialog.dart
+        └── note_editor/
+            ├── note_editor_screen.dart
+            ├── note_editor_wm.dart
+            ├── note_editor_model.dart
+            └── widgets/
+                ├── markdown_toolbar.dart
+                ├── note_editor_content.dart
+                ├── note_editor.dart
+                └── note_preview.dart
+```
+
+## Основные компоненты
+
+### Note Entity
+```dart
+class Note {
+  final String id;
+  final String title;
+  final String content;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final Color color;
+}
+```
+
+### NotebookWM
+- Управляет списком заметок
+- Обрабатывает поиск
+- Навигация к созданию/редактированию заметок
+- Удаление заметок
+
+### NoteEditorWM
+- Управляет состоянием редактора
+- Поддержка Markdown
+- Режим предпросмотра
+- Сохранение заметок
+
+## Навигация
+
+### Типизированные роуты
+```dart
+// Создание новой заметки
+context.router.push(NoteEditorRoute());
+
+// Редактирование существующей заметки
+context.router.push(NoteEditorRoute(note: note));
+```
+
+### Роуты в app_mobile_router.dart
+```dart
+AutoRoute(
+  path: AppRoutePaths.notebookFlow,
+  page: NotebookFlowRoute.page,
+  children: [
+    AutoRoute(
+      path: AppRoutePaths.notebookScreen,
+      page: NotebookRoute.page,
+    ),
+    AutoRoute(
+      path: AppRoutePaths.noteEditorScreen,
+      page: NoteEditorRoute.page,
+    ),
+  ],
+),
+```
+
+
+### Виджеты для редактора
+- `NoteEditor` - текстовый редактор
+- `NotePreview` - предпросмотр Markdown
+- `NoteEditorContent` - переключатель между редактором и предпросмотром
+
+## Хранение данных
+
+### Repository Pattern
+- `INotebookRepository` - интерфейс
+- `NotebookRepositoryImpl` - реализация с SharedPreferences
+- CRUD операции: create, read, update, delete, search
+
+### Scope и DI
+- `NotebookScope` - область видимости для фичи
+- `INotebookScope` - интерфейс scope
+- Инжекция зависимостей через Provider
+
+## Примеры использования
+
+### Создание заметки
+```dart
+void createNote() {
+  context.router.push(NoteEditorRoute());
+}
+```
+
+### Поиск заметок
+```dart
+void searchNotes(String query) {
+  searchQuery.value = query;
+  if (query.isEmpty) {
+    loadNotes();
+  } else {
+    _performSearch(query);
+  }
+}
+```
+
+### Форматирование даты
+```dart
+String formatDateTime(DateTime dateTime) {
+  final now = DateTime.now();
+  final difference = now.difference(dateTime);
+  
+  if (difference.inDays > 0) {
+    return '${difference.inDays} дн. назад';
+  } else if (difference.inHours > 0) {
+    return '${difference.inHours} ч. назад';
+  } else if (difference.inMinutes > 0) {
+    return '${difference.inMinutes} мин. назад';
+  } else {
+    return 'Только что';
+  }
+}
+```
+
+## Файлы для изучения
+- [NotebookScreen](mdc:lib/features/notebook/presentation/screens/notebook/notebook_screen.dart)
+- [NotebookWM](mdc:lib/features/notebook/presentation/screens/notebook/notebook_wm.dart)
+- [NoteEditorScreen](mdc:lib/features/notebook/presentation/screens/note_editor/note_editor_screen.dart)
+- [NoteEditorWM](mdc:lib/features/notebook/presentation/screens/note_editor/note_editor_wm.dart)

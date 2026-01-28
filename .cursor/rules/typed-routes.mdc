@@ -1,0 +1,75 @@
+---
+description: Правила использования типизированных роутов вместо строковых путей
+---
+
+# Типизированные роуты
+
+## Основные принципы
+
+### ❌ НЕ использовать строковые пути
+```dart
+// Плохо - "гадость"
+context.router.pushNamed('/notebook-flow/note-editor');
+context.router.pushNamed('/calculator-flow/history');
+```
+
+### ✅ Использовать типизированные роуты
+```dart
+// Хорошо - типизированные роуты
+context.router.push(NoteEditorRoute());
+context.router.push(HistoryRoute());
+context.router.push(NoteEditorRoute(note: note));
+```
+
+## Импорт роутов
+
+### Использование алиаса для избежания конфликтов
+```dart
+import 'package:calc/features/navigation/app_router.dart' as router;
+
+// Использование с алиасом
+context.router.push(router.NoteEditorRoute());
+context.router.push(router.HistoryRoute());
+```
+
+### Альтернативный способ - прямое использование
+```dart
+import 'package:calc/features/navigation/app_router.dart';
+
+// Прямое использование (если нет конфликтов)
+context.router.push(NoteEditorRoute());
+```
+
+## Преимущества типизированных роутов
+
+1. **Безопасность типов**: Компилятор проверяет правильность параметров
+2. **Автодополнение**: IDE подсказывает доступные параметры
+3. **Рефакторинг**: При изменении роута все места использования обновляются автоматически
+4. **Читаемость**: Код более понятный и самодокументируемый
+5. **Отсутствие магических строк**: Нет риска опечаток в путях
+
+## Передача параметров
+
+### Создание новой заметки
+```dart
+void createNote() {
+  context.router.push(NoteEditorRoute());
+}
+```
+
+### Редактирование существующей заметки
+```dart
+void editNote(Note note) {
+  context.router.push(NoteEditorRoute(note: note));
+}
+```
+
+## Структура роутов
+
+Роуты определены в:
+- [app_router.dart](mdc:lib/features/navigation/app_router.dart) - основная конфигурация
+- [app_mobile_router.dart](mdc:lib/features/navigation/app_mobile_router.dart) - мобильные роуты
+- [app_router.gr.dart](mdc:lib/features/navigation/app_router.gr.dart) - сгенерированные роуты
+
+## Примеры из проекта
+- [NotebookWM](mdc:lib/features/notebook/presentation/screens/notebook/notebook_wm.dart) - правильное использование типизированных роутов

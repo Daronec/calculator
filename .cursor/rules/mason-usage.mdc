@@ -1,0 +1,30 @@
+---
+description: Mason code generation
+---
+
+# Использование Mason для генерации кода
+
+## Доступные bricks
+- `feature` - Генерация структуры фичи
+
+## Команды
+```bash
+# Добавить brick в конфигурацию
+mason add feature
+
+# Сгенерировать фичу
+mason make feature --name calculator
+
+# Обновить bricks
+mason get
+```
+
+## Конфигурация
+- [mason.yaml](mdc:mason.yaml) - Конфигурация bricks
+- [mason-lock.json](mdc:mason-lock.json) - Заблокированные версии
+- [tools/bricks/](mdc:tools/bricks/) - Локальные bricks
+
+## Шаблоны
+Bricks находятся в `tools/bricks/feature/__brick__/` и используют Mustache синтаксис:
+- `{{name.snakeCase()}}` - имя в snake_case
+- `{{name.pascalCase()}}` - имя в PascalCase

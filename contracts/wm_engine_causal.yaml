@@ -1,0 +1,65 @@
+name: wm_engine_causal
+
+description: >
+  Критический контракт между WM и Engine, гарантирующий причинно-следственную связь:
+  EQUALS intent → ровно один CALCULATE effect → ровно один вызов engine.calculate()
+
+# Причинно-следственные правила
+causal_rules:
+  - id: EQUALS_TRIGGERS_ONE_CALCULATION
+    description: >
+      Intent.EQUALS должен эмитить ровно один Effect.CALCULATE.
+      Не 0, не 2, а ровно 1.
+    when:
+      intent: EQUALS
+    then:
+      emit_effect:
+        type: CALCULATE
+        exactly: 1
+
+  - id: NO_CALCULATION_WITHOUT_EQUALS
+    description: >
+      Любой Intent, кроме EQUALS, НЕ должен эмитить Effect.CALCULATE.
+      Расчет может быть вызван ТОЛЬКО через EQUALS.
+    when:
+      intent: NOT_EQUALS
+    then:
+      emit_effect:
+        type: CALCULATE
+        exactly: 0
+
+  - id: CALCULATE_CALLS_ENGINE_ONCE
+    description: >
+      Effect.CALCULATE должен вызывать engine.calculate() ровно один раз.
+      Не 0, не 2, а ровно 1.
+    when:
+      effect: CALCULATE
+    then:
+      engine_call:
+        method: calculate
+        exactly: 1
+
+  - id: NO_DIRECT_ENGINE_CALL_FROM_WM
+    description: >
+      WM НЕ должен вызывать engine.calculate() напрямую.
+      Все вызовы Engine должны идти через Execution Layer.
+    when:
+      layer: WM
+    then:
+      engine_call:
+        forbidden: true
+
+# Запрещенные паттерны
+forbidden:
+  - direct_engine_call_from_wm
+  - multiple_engine_calls_per_equals
+  - calculation_without_equals
+  - engine_calculate_in_wm_layer
+
+# Требуемые поведения
+required_behaviors:
+  - intent_based_calculation
+  - effect_based_execution
+  - execution_layer_separation
+  - one_calculate_per_equals
+

@@ -1,0 +1,40 @@
+---
+globs: lib/features/**/*.dart
+---
+
+# Архитектура фич
+
+## Структура фичи
+Каждая фича должна содержать:
+
+```
+lib/features/{feature_name}/
+├── data/
+│   ├── converters/
+│   └── repositories/
+├── di/
+│   └── {feature_name}_scope.dart
+├── domain/
+│   ├── entities/
+│   └── repositories/
+└── presentation/
+    ├── {feature_name}_flow.dart
+    ├── screens/
+    │   └── {feature_name}/
+    │       ├── {feature_name}_model.dart
+    │       ├── {feature_name}_screen.dart
+    │       └── {feature_name}_wm.dart
+    └── widgets/
+```
+
+## Соглашения именования
+- Screen: `{FeatureName}Screen`
+- WidgetModel: `{FeatureName}WM`
+- Model: `{FeatureName}Model`
+- Scope: `{FeatureName}Scope`
+- Flow: `{FeatureName}Flow`
+
+## Примеры
+- [calculator_screen.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_screen.dart)
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart)
+- [calculator_scope.dart](mdc:lib/features/calculator/di/calculator_scope.dart)

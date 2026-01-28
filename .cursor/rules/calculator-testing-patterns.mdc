@@ -1,0 +1,67 @@
+---
+description: Паттерны тестирования калькулятора
+globs: test/**/*.dart
+---
+
+# Тестирование калькулятора
+
+## Критические тест-кейсы
+
+### 1. Парсинг дробных чисел
+```dart
+test('CompositeUnitDisplay парсит дробные числа', () {
+  final display = CompositeUnitDisplay.fromString('18.25 \\frac{}{}');
+  expect(display.inchValue, equals(18.25));
+  expect(display.feetValue, equals(0));
+});
+```
+
+### 2. Отображение составных единиц
+```dart
+test('Отображение составных единиц с дробными числами', () {
+  // Тест: "18.25 Inch" должно отображаться как "18.25", не "0 - 25"
+  final display = CompositeUnitDisplay.fromString('18.25 \\frac{}{}');
+  expect(display.inchValue, equals(18.25));
+});
+```
+
+### 3. Вычисление результатов
+```dart
+test('Вычисление составных единиц с дробными числами', () {
+  // Тест: 18.25 дюймов должно оставаться 18.25, не конвертироваться в 1 фут 6.25 дюймов
+  final result = calculator.calculate('18.25 Inch');
+  expect(result.feet, equals(0));
+  expect(result.inches, equals(18.25));
+});
+```
+
+### 4. Установка единиц измерения
+```dart
+test('Единицы измерения устанавливаются после вычисления', () {
+  calculator.calculate('6 Feet 2 Inch + 11 Feet 5 Inch');
+  expect(calculator.leftUnitDisplay.value, equals('Feet'));
+  expect(calculator.rightUnitDisplay.value, equals('Inch'));
+});
+```
+
+## Паттерны тестирования
+
+### 1. Тестирование парсинга
+- Тестировать регулярные выражения с различными входными данными
+- Проверять обработку граничных случаев (пустые строки, неверный формат)
+- Тестировать поддержку дробных чисел
+
+### 2. Тестирование вычислений
+- Тестировать математические операции с составными единицами
+- Проверять корректность конвертации единиц
+- Тестировать обработку дробных значений
+
+### 3. Тестирование UI состояния
+- Проверять правильность установки ValueNotifier
+- Тестировать реактивность UI компонентов
+- Проверять корректность отображения единиц измерения
+
+## Примеры из проекта
+- [calculator_functions_test.dart](mdc:test/calculator_functions_test.dart)
+- [calculator_math_test.dart](mdc:test/calculator_math_test.dart)
+- [composite_units_test.dart](mdc:test/composite_units_test.dart)

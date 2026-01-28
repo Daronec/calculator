@@ -1,0 +1,34 @@
+---
+globs: lib/features/**/presentation/screens/**/*.dart
+---
+
+# UI паттерны
+
+## Безопасная область
+- Всегда используйте SafeArea для мобильных экранов
+- Оборачивайте Scaffold в SafeArea
+
+## Адаптивность
+- Реализуйте buildMobile и buildDesktop методы
+- Используйте BaseWidget для адаптивности
+
+## Цветовая схема
+- Цифры: Colors.grey[300]
+- Операции: Colors.blue[400]
+- Функции: Colors.red[400] (очистить), Colors.orange[400] (удалить)
+- Равно: Colors.deepPurple[800]
+
+## Примеры
+```dart
+@override
+Widget buildMobile(ICalculatorWM wm) {
+  return SafeArea(
+    child: Scaffold(
+      // UI код
+    ),
+  );
+}
+```
+
+## Примеры из проекта
+- [calculator_screen.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_screen.dart)

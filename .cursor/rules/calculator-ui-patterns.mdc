@@ -1,0 +1,33 @@
+---
+globs: lib/features/calculator/presentation/widgets/*.dart,lib/features/calculator/presentation/screens/*.dart
+---
+
+# UI паттерны калькулятора
+
+## Структура дисплея
+
+### Портретная ориентация
+- Выражение (серый текст, 24px)
+- "Convert" (синий текст, 16px) - только в режиме конвертации
+- Результат (черный жирный, 36px)
+- Единица измерения (серый курсив, 14px) - под результатом
+
+### Альбомная ориентация
+- Аналогичная структура с меньшими размерами шрифтов
+- "Convert" - 14px
+- Единица измерения - 12px
+
+## Кнопки калькулятора
+- Используют `CalculatorButton` без `Expanded` (для `GridView`)
+- Стили определяются в `PropertiesButtonEntity`
+- Обработка через `handleButtonPress`
+
+## ValueNotifier паттерн
+- Все изменяемые данные в `ValueNotifier`
+- `ValueListenableBuilder` для реактивности UI
+- Правильное управление жизненным циклом в `dispose()`
+
+## Файлы
+- [calculator_portrait_layout.dart](mdc:lib/features/calculator/presentation/widgets/calculator_portrait_layout.dart)
+- [calculator_landscape_layout.dart](mdc:lib/features/calculator/presentation/widgets/calculator_landscape_layout.dart)
+- [calculator_button.dart](mdc:lib/features/calculator/presentation/widgets/calculator_button.dart)

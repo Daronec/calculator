@@ -1,0 +1,76 @@
+---
+description: Правила рефакторинга виджетов и вынесения функций в отдельные классы
+---
+
+# Рефакторинг виджетов
+
+## Основные принципы
+
+### Вынесение функций в отдельные классы
+- **ВСЕ функции, которые возвращают `Widget`, должны быть отдельными классами**
+- Размещать в папке `widgets` внутри соответствующего экрана
+- Использовать `StatelessWidget` для простых виджетов
+- Следовать принципу единственной ответственности
+
+### Структура папок
+```
+lib/features/{feature}/presentation/screens/{screen}/
+├── {screen}_screen.dart (основной экран)
+├── {screen}_wm.dart (WidgetModel)
+├── {screen}_model.dart (Model)
+└── widgets/
+    ├── {widget_name}.dart
+    ├── {another_widget}.dart
+    └── ...
+```
+
+### Примеры рефакторинга
+
+#### ❌ Плохо - функции в экране
+```dart
+class MyScreen extends StatelessWidget {
+  Widget _buildHeader() => Container(...);
+  Widget _buildContent() => Column(...);
+  Widget _buildFooter() => Row(...);
+}
+```
+
+#### ✅ Хорошо - отдельные классы
+```dart
+class MyScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        MyHeader(),
+        MyContent(),
+        MyFooter(),
+      ],
+    );
+  }
+}
+
+// widgets/my_header.dart
+class MyHeader extends StatelessWidget { ... }
+
+// widgets/my_content.dart  
+class MyContent extends StatelessWidget { ... }
+
+// widgets/my_footer.dart
+class MyFooter extends StatelessWidget { ... }
+```
+
+### Именование виджетов
+- Использовать `PascalCase` для имен классов
+- Префикс должен соответствовать экрану: `NotebookSearchBar`, `NoteEditorContent`
+- Описательные имена: `MarkdownToolbar`, `DeleteDialog`
+
+### Передача параметров
+- Передавать `WidgetModel` как параметр в виджеты
+- Использовать `required` для обязательных параметров
+- Минимизировать количество параметров
+
+### Примеры из проекта
+- [NotebookSearchBar](mdc:lib/features/notebook/presentation/screens/notebook/widgets/notebook_search_bar.dart)
+- [MarkdownToolbar](mdc:lib/features/notebook/presentation/screens/note_editor/widgets/markdown_toolbar.dart)
+- [NoteEditorContent](mdc:lib/features/notebook/presentation/screens/note_editor/widgets/note_editor_content.dart)

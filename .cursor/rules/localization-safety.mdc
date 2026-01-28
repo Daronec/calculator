@@ -1,0 +1,63 @@
+---
+description: Безопасная работа с локализацией
+---
+
+# Безопасная работа с локализацией
+
+## Проблема
+`AppLocalizations.of(context)!` может вызывать ошибку "Null check operator used on a null value" если локализация не инициализирована.
+
+## Решение
+Всегда используйте безопасный способ получения локализации:
+
+### В экранах
+```dart
+@override
+Widget buildMobile(IWidgetModel wm) {
+  return Builder(
+    builder: (context) {
+      final localizations = AppLocalizations.of(context);
+      if (localizations == null) {
+        return const Scaffold(
+          body: Center(
+            child: CircularProgressIndicator(),
+          ),
+        );
+      }
+      
+      // Используйте localizations вместо wm.l10n
+      return SafeArea(
+        child: Scaffold(
+          // ... UI код
+        ),
+      );
+    },
+  );
+}
+```
+
+### В валидаторах
+```dart
+// ❌ Неправильно - может вызвать ошибку
+validator: FillValidator(wm.l10n),
+
+// ✅ Правильно - безопасно
+validator: FillValidator(localizations),
+```
+
+### В WidgetModel
+Если нужно использовать локализацию в WidgetModel, проверяйте на null:
+```dart
+// В WidgetModel
+AppLocalizations? get l10nSafe {
+  try {
+    return context.l10n;
+  } catch (e) {
+    return null;
+  }
+}
+```
+
+## Примеры из проекта
+- [hvac_exhaust_fan_by_room_size_screen.dart](mdc:lib/features/calculations/presentation/screens/hvac_exhaust_fan_by_room_size/hvac_exhaust_fan_by_room_size_screen.dart)
+- [base_widget_model.dart](mdc:lib/core/architecture/presentation/base_widget_model.dart)

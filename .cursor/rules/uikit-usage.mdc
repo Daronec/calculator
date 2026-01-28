@@ -1,0 +1,75 @@
+---
+description: Правила использования uikit компонентов в проекте
+---
+
+# Использование uikit компонентов
+
+## Обязательные замены
+Всегда используйте компоненты из uikit вместо стандартных Flutter виджетов:
+
+### Кнопки
+- `IconButton` → `AppIconButton`
+- `ElevatedButton` → `AppPrimaryButton`
+- `TextButton` → `AppTransparentButton`
+- `Switch` → `AppSwitch`
+
+### Поля ввода
+- `TextField` → `AppTextField`
+- Всегда добавляйте валидацию с `FieldValidator`
+
+### Диалоги и уведомления
+- `showDialog` → `showAppDialog`
+- `AlertDialog` → `AppDialog`
+- `Divider` → `AppDivider`
+
+### Навигация
+- `AppBar` → `DefaultAppBar`
+- Используйте `onBackButtonTap` вместо `leading: IconButton`
+
+### Отступы
+- `SizedBox(height: X)` → `Height(X)`
+- `SizedBox(width: X)` → `Width(X)`
+
+### Дополнительные компоненты
+- `CircularProgressIndicator` → `AppProgressBar`
+- Добавляйте `AppTooltipWidget` для объяснения формул
+- Используйте `AppDivider` для разделения секций
+
+## Примеры
+```dart
+// ❌ Неправильно
+IconButton(
+  icon: Icon(Icons.arrow_back),
+  onPressed: () => Navigator.pop(context),
+)
+
+// ✅ Правильно
+AppIconButton(
+  onPressed: wm.goBack,
+  child: Icon(Icons.arrow_back),
+)
+```
+
+## Валидация полей
+```dart
+AppTextField(
+  fieldKey: fieldKey,
+  controller: controller,
+  validator: FillValidator(localizations),
+  // ... другие параметры
+)
+```
+
+## Навигация в WidgetModel
+Всегда выносите логику навигации в WidgetModel:
+```dart
+// В WidgetModel
+void goBack() {
+  context.router.maybePop();
+}
+
+// В UI
+DefaultAppBar(
+  onBackButtonTap: wm.goBack,
+)
+```

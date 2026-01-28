@@ -1,0 +1,833 @@
+{
+  "@@locale": "en",
+  "@segmentCommon": {
+    "---------": "---------",
+    "description": "Common localization strings used throughout the application"
+  },
+  "applicationName": "Engineering Calculator",
+  "ok": "OK",
+  "done": "Done",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "save": "Save",
+  "calculate": "Calculate",
+  "calculateAirExchange": "Calculate Air Exchange",
+  "selectCategory": "Select category",
+  "selectUnit": "Select unit",
+  "back": "Back",
+  "requiredFieldError": "Please fill in the required field",
+  "invalidFieldValueError": "Invalid format",
+  "minValueError": "Minimum value: {value}",
+  "@minValueError": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "maxValueError": "Maximum value: {value}",
+  "@maxValueError": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valueMustBePositive": "Value must be greater than 0",
+  "valueCannotBeNegative": "Value cannot be negative",
+  "unitConversionError": "Unit conversion error",
+  "chartConversionError": "Failed to convert chart to image",
+  "airFlowUnitLabel": "Air Flow, m³/s",
+  "pressureUnitLabel": "Pressure, Pa",
+  "powerUnitLabel": "Power, kW",
+  "airFlowValue": "{value} m³/s",
+  "@airFlowValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "pressureValue": "{value} Pa",
+  "@pressureValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "powerValue": "{value} kW",
+  "@powerValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "systemCurveCoefficient": "K = {value} Pa/(m³/s)²",
+  "@systemCurveCoefficient": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hvacReportTitle": "Ventilation Calculation Report",
+  "projectLabel": "Project",
+  "dateLabel": "Date",
+  "versionLabel": "Version",
+  "inputDataTitle": "Input Data",
+  "airFlowLabelSimple": "Air Flow",
+  "totalPressureLossLabel": "Total Pressure Loss",
+  "systemCoefficientLabel": "System Coefficient (K)",
+  "calculationResultsTitle": "Calculation Results",
+  "workingPointFlowLabel": "Working Point (Flow)",
+  "workingPointPressureLabel": "Working Point (Pressure)",
+  "requiredPowerLabel": "Required Power",
+  "equipmentSelectionTitle": "Equipment Selection",
+  "selectedFanLabel": "Selected Fan",
+  "fanComparisonTitle": "Fan Comparison",
+  "fanLabel": "Fan",
+  "pressureColumnLabel": "Pressure, Pa",
+  "powerColumnLabel": "Power, kW",
+  "statusColumnLabel": "Status",
+  "formula": "Formula:",
+  "result": "Result",
+  "clearTapeTitle": "Clear Tape?",
+  "clearTapeMessage": "Are you sure you want to clear the entire operation tape?",
+  "clearTapeConfirm": "Clear",
+  "paperlessTapeTitle": "Paperless Tape",
+  "tapeEmpty": "Tape is empty",
+  "tapeEmptyHint": "Perform operations to see them here",
+  
+  "@segmentNavigation": {
+    "---------": "---------",
+    "description": "Navigation and tabs"
+  },
+  "calculatorTab": "Calculator",
+  "calculationsTab": "Calculations",
+  "notebookTab": "Notebook",
+  
+  "@segmentCalculator": {
+    "---------": "---------",
+    "description": "Calculator"
+  },
+  "calculatorTitle": "Engineering Calculator",
+  "historyTitle": "Calculation History",
+  "measurementSettingsTooltip": "Measurement units settings",
+  "switchToSimpleModeTooltip": "Switch to simple mode",
+  "switchToScientificModeTooltip": "Switch to scientific mode",
+  "clearButton": "C",
+  "backspaceButton": "⌫",
+  "leftParenthesis": "(",
+  "rightParenthesis": ")",
+  "zeroDisplay": "0",
+  "sinFunction": "sin",
+  "cosFunction": "cos",
+  "tanFunction": "tan",
+  "lnFunction": "ln",
+  "powerOperator": "^",
+  "sqrtFunction": "√",
+  "logFunction": "log",
+  "piConstant": "π",
+  "eConstant": "e",
+  "divideOperator": "÷",
+  "multiplyOperator": "×",
+  "subtractOperator": "-",
+  "addOperator": "+",
+  "equalsOperator": "=",
+  "decimalPoint": ".",
+  "digit0": "0",
+  "digit1": "1",
+  "digit2": "2",
+  "digit3": "3",
+  "digit4": "4",
+  "digit5": "5",
+  "digit6": "6",
+  "digit7": "7",
+  "digit8": "8",
+  "digit9": "9",
+  "clearHistoryTitle": "Clear History",
+  "clearHistoryMessage": "Are you sure you want to delete all calculation history?",
+  "clearHistoryConfirm": "Clear",
+  "deleteItemTitle": "Delete Item",
+  "deleteItemMessage": "Delete \"{expression} = {result}\"?",
+  "deleteItemConfirm": "Delete",
+  "selectPipeMaterialTitle": "Select Pipe Material",
+  "selectPipeSizeTitle": "Select Pipe Size",
+  "manualPipeSizeInput": "Enter Pipe Size",
+  "pipeSizeInInches": "Size (inches)",
+  "manualInput": "Manual Input",
+  "confirm": "Confirm",
+  "pipeSizeNotFoundApproximate": "Specification for size {size}\" not found. Using approximate values.",
+  "@pipeSizeNotFoundApproximate": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "pipeSizeSearch": "Search",
+  "pipeSizeSearchHint": "Enter size to search",
+  "pipeSizeOd": "OD:",
+  "pipeSizeId": "ID:",
+  "pipeSizeThickness": "Thickness:",
+  "pipeSizeWeight": "Weight:",
+  "pipeSizeWeightUnit": "lb/ft",
+  "pipeSizeDisplayFormat": "Size: {size}\", OD: {od}\", ID: {id}\", Weight: {weight} {unit}",
+  "@pipeSizeDisplayFormat": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "od": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  
+  "@segmentCalculations": {
+    "---------": "---------",
+    "description": "Calculations"
+  },
+  "calculationsTitle": "Calculations",
+  "selectCalculationCategory": "Select calculation category:",
+  "calculationScreenInDevelopment": "Calculation screen in development",
+  "electricalCategoryName": "Electrical",
+  "electricalCategoryDescription": "Electrical parameter calculations",
+  "electricalCalculationsTitle": "Electrical Calculations",
+  "hvacCategoryName": "Heating and Air Conditioning",
+  "hvacCategoryDescription": "Heating and air conditioning system calculations",
+  "hvacCalculationsTitle": "Heating and Air Conditioning",
+  "phoneMeasurementCategoryName": "Phone Measurements",
+  "phoneMeasurementCategoryDescription": "Measurements using phone sensors",
+  "phoneMeasurementTitle": "Phone Measurements",
+  "convertersCategoryName": "Converters",
+  "convertersCategoryDescription": "Unit conversion",
+  "convertersTitle": "Converters",
+  "unitConverterTitle": "Unit Converter",
+  "selectUnitCategory": "Select unit category",
+  "categoryLabel": "Category:",
+  "enterValue": "Enter value",
+  "fromLabel": "From",
+  "toLabel": "To",
+  "enterValueAndSelectUnits": "Enter value and select units",
+  "constructionCategoryName": "Construction",
+  "constructionCategoryDescription": "Construction calculations for private house",
+  "electricalCalculationsSubcategoryName": "Electrical Calculations",
+  "hvacExhaustFanByFixturesSubcategoryName": "Exhaust Fan Size by Equipment",
+  "hvacExhaustFanByRoomSizeSubcategoryName": "Exhaust Fan Size by Room Size",
+  "hvacWholeHouseFanSubcategoryName": "Whole House Fan",
+  "hvacAirFlowSubcategoryName": "Air Flow",
+  "hvacAtticVentilationSubcategoryName": "Attic Ventilation",
+  "hvacHeatingEstimatorSubcategoryName": "Heating Estimator",
+  "phoneHeightEstimateSubcategoryName": "Height Estimate",
+  "phoneGradeSlopeSubcategoryName": "Grade and Slope",
+  "phoneTriangleLevelSubcategoryName": "Triangle - Level",
+  "phoneTriangleUnevenSubcategoryName": "Triangle - Uneven",
+  "phoneHorizontalLevelSubcategoryName": "Horizontal Level and Offset",
+  "phoneVerticalLevelSubcategoryName": "Vertical Level and Offset",
+  "converterAirPressureSubcategoryName": "Air Pressure",
+  "converterDensitySubcategoryName": "Density",
+  "converterElectricalCurrentSubcategoryName": "Electrical Current",
+  "converterElectricalPowerSubcategoryName": "Electrical Power",
+  "converterElectricalVoltageSubcategoryName": "Electrical Voltage",
+  "converterFlowRateSubcategoryName": "Flow Rate",
+  "converterFluidSubcategoryName": "Fluid",
+  "converterLengthSubcategoryName": "Length",
+  "converterMechanicalPowerSubcategoryName": "Mechanical Power",
+  "converterMomentSubcategoryName": "Moment",
+  "converterPressureSubcategoryName": "Pressure",
+  "converterTemperatureSubcategoryName": "Temperature",
+  "converterTorqueSubcategoryName": "Torque",
+  "converterWeightSubcategoryName": "Weight",
+  "converterWeightOfLiquidsSubcategoryName": "Weight of Liquids",
+  "constructionRectangleAreaSubcategoryName": "Rectangle Area",
+  "constructionTriangleAreaSubcategoryName": "Triangle Area",
+  "constructionTrapezoidAreaSubcategoryName": "Trapezoid Area",
+  "constructionVolumeBoxSubcategoryName": "Box Volume",
+  "constructionVolumeCylinderSubcategoryName": "Cylinder Volume",
+  "constructionSlopePercentSubcategoryName": "Slope Percent",
+  "constructionElevationSubcategoryName": "Elevation Calculation",
+  "constructionRafterLengthSubcategoryName": "Rafter Length",
+  "constructionRoofAreaSingleSubcategoryName": "Roof Area (Single Slope)",
+  "constructionRoofAreaDoubleSubcategoryName": "Roof Area (Double Slope)",
+  "constructionConcreteFoundationSubcategoryName": "Concrete for Foundation",
+  "constructionBrickCountSubcategoryName": "Brick/Block Count",
+  "constructionCementBagsSubcategoryName": "Cement Bags Count",
+  "radiusLabel": "Radius",
+  "lengthLabelSimple": "Length",
+  "widthLabelSimple": "Width",
+  "angleLabel": "Slope Angle (degrees)",
+  
+  "@segmentHVAC": {
+    "---------": "---------",
+    "description": "HVAC calculations"
+  },
+  "hvacExhaustFanByRoomSizeTitle": "Air Exchange Calculation by Room Size",
+  "hvacExhaustFanByEquipmentTitle": "Exhaust Fan Size by Equipment",
+  "hvacAtticVentilationTitle": "Attic Ventilation",
+  "hvacWholeHouseFanTitle": "Whole House Fan Calculation",
+  "wholeHouseFanTitle": "Whole House Fan",
+  "calculationFormula": "Calculation Formula",
+  "requiredFanSize": "Required whole house fan size: {value} {unit}",
+  "@requiredFanSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "airFlowTitle": "Air Flow",
+  "airExchangeCalculation": "Air Exchange Calculation",
+  "airExchangeFormula": "L = n × V (by air changes) or L = N × L_person (by people)",
+  "airExchangeFormulaTooltip": "L - air flow rate (m³/h)\nn - air change rate (1/h)\nV - room volume (m³)\nN - number of people\nL_person - air rate per person (m³/h)",
+  "airExchangeDescription": "Air exchange calculation for normal microclimate: fresh air, removal of carbon dioxide, moisture, odors and harmful substances.",
+  "calculationMethod": "Calculation Method",
+  "roomType": "Room Type",
+  "roomDimensions": "Room Dimensions",
+  "areaLabel": "Area ({unit})",
+  "velocityLabel": "Velocity ({unit})",
+  "atticAreaLabel": "Attic Area ({unit})",
+  "lengthLabel": "Length ({unit})",
+  "widthLabel": "Width ({unit})",
+  "heightLabel": "Height ({unit})",
+  "peopleCountLabel": "Number of People",
+  "roomDimensionsHelper": "Internal room dimensions",
+  "peopleCountHelper": "Number of people in the room",
+  "thermalLoadCalculation": "Ventilation Calculation by Thermal Load",
+  "thermalLoadFormula": "CFM = BTU/hour / (1.08 × ΔT)",
+  "thermalLoadFormulaTooltip": "CFM - air flow rate (cubic feet/min)\nBTU/hour - equipment thermal power\n1.08 - air constant\nΔT - temperature difference (°F)",
+  "thermalLoadDescription": "This calculation determines the required fan capacity to remove heat generated by equipment (stove, oven, dryer, etc.)",
+  "equipmentPowerLabel": "Equipment Thermal Power ({unit})",
+  "equipmentPowerHelper": "For example: stove 3000 W, oven 2000 W, dryer 5000 W",
+  "temperatureDifferenceLabel": "Temperature Difference ({unit})",
+  "temperatureDifferenceHelper": "For example: 20°C for kitchen, 15°C for bathroom",
+  "wholeHouseFanFormula": "CFM = House Area × 0.35",
+  "wholeHouseFanFormulaTooltip": "CFM - air flow rate (cubic feet/min)\nHouse Area - total house area (sq ft)\n0.35 - coefficient for residential houses",
+  "houseAreaLabel": "House Area ({unit})",
+  "houseAreaHelper": "Total house area",
+  "thermalLoadCalculationTitle": "Ventilation Calculation by Thermal Load",
+  "calculateButton": "Calculate",
+  "resultTitle": "Calculation Result",
+  "airFlowDescriptionMetric": "cubic meters per minute",
+  "airFlowDescriptionImperial": "cubic feet per minute",
+  "powerDescriptionMetric": "watts",
+  "powerDescriptionImperial": "British thermal units per hour",
+  "whereLabel": "where:",
+  "airFlowLabel": "{unit} - {description}",
+  "powerLabelHvac": "{unit} - {description}",
+  "tempLabel": "{unit} - {description}",
+  "fanCapacityResult": "Fan Capacity",
+  "fanCapacityDescription": "Required fan capacity to remove heat from equipment",
+  
+  "@segmentElectrical": {
+    "---------": "---------",
+    "description": "Electrical calculations"
+  },
+  "voltageLabel": "Voltage ({unit})",
+  "powerLabel": "Power ({unit})",
+  "currentLabel": "Current ({unit})",
+  "selectCalculationType": "Select calculation type",
+  "ampsFromVoltsPower": "Amps from volts and power",
+  "voltsFromAmpsPower": "Volts from amps and power",
+  "powerFromAmpsVolts": "Power from amps and volts",
+  "ampsCalculationDescription": "Current calculation by formula: I = P / U",
+  "voltsCalculationDescription": "Voltage calculation by formula: U = P / I",
+  "powerCalculationDescription": "Power calculation by formula: P = U × I",
+  "ampsFormula": "I = P / U",
+  "voltsFormula": "U = P / I",
+  "powerFormula": "P = U × I",
+  "ampsResult": "Current",
+  "voltsResult": "Voltage",
+  "powerResult": "Power",
+  
+  "@segmentMeasurement": {
+    "---------": "---------",
+    "description": "Measurement units"
+  },
+  "measurementSettingsTitle": "Measurement Units",
+  "measurementSystemTitle": "Measurement System",
+  "measurementSystemDescription": "Select the measurement system for calculations. This will affect the display of results in various calculators.",
+  "lengthUnitLabelShort": "Length:",
+  "areaUnitLabelShort": "Area:",
+  "weightUnitLabelShort": "Weight:",
+  "temperatureUnitLabelShort": "Temperature:",
+  "metricSystemName": "Metric",
+  "metricSystemDescription": "Meters, kilograms, liters",
+  "imperialSystemName": "Imperial",
+  "imperialSystemDescription": "Feet, pounds, gallons",
+  "englishSystemName": "English",
+  "englishSystemDescription": "Yards, stones, pints",
+  
+  "@segmentNotebook": {
+    "---------": "---------",
+    "description": "Notebook"
+  },
+  "notebookTitle": "Notebook",
+  "createNoteTooltip": "Create note",
+  "searchNotesHint": "Search notes...",
+  "noNotes": "No notes",
+  "createFirstNoteHint": "Press + to create your first note",
+  "emptyNote": "Empty note",
+  "newNote": "New note",
+  "editNote": "Edit note",
+  "draft": "Draft",
+  "exportAsMarkdown": "Export as Markdown",
+  "exportAsPdf": "Export as PDF",
+  "export": "Export",
+  "noteTitleHint": "Note title...",
+  "noteContentHint": "Start writing your note...\n\nMarkdown supported:\n**bold text**\n*italic*\n# heading\n- list\n[link](url)\n`code`",
+  "editModeTooltip": "Edit mode",
+  "previewModeTooltip": "Preview",
+  "saveNoteTooltip": "Save note",
+  "justNow": "Just now",
+  "daysAgo": "{count} days ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} hours ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesAgo": "{count} minutes ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorOpeningNoteEditor": "Error opening note editor: {error}",
+  "@errorOpeningNoteEditor": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteNoteTitle": "Delete Note?",
+  "deleteNoteMessage": "Are you sure you want to delete note \"{title}\"?",
+  "deleteNoteConfirm": "Delete",
+  "noNotesTitle": "No Notes",
+  "noNotesMessage": "Create your first note by pressing the + button",
+  
+  "@segmentUnitConverter": {
+    "---------": "---------",
+    "description": "Unit converter"
+  },
+  "selectCategoryHint": "Select category",
+  "enterValueLabel": "Enter value",
+  "selectUnitHint": "Select unit",
+  "convertButton": "Convert",
+  "resultLabel": "Result",
+  
+  "@segmentPhone": {
+    "---------": "---------",
+    "description": "Phone fields"
+  },
+  "phoneInputInvalidPhoneNumber": "Invalid phone number format",
+  "phoneInputCountryPickerTitle": "Select country",
+  
+  "@segmentValidators": {
+    "---------": "---------",
+    "description": "Validators"
+  },
+  "invalidLinkError": "Invalid link format",
+  "invalidFieldMaxLengthError": "No more than {count} characters",
+  
+  "@segmentDateTime": {
+    "---------": "---------",
+    "description": "Date and time"
+  },
+  "shortMin": "min",
+  "shortHour": "h",
+  "shortDay": "d",
+  "shortMonth": "mo",
+  "through": "through",
+  
+  "@segmentCalculatorErrors": {
+    "---------": "---------",
+    "description": "Calculator errors"
+  },
+  "calculatorError": "Error",
+  "calculationError": "Calculation error: {error}",
+  "divisionByZeroError": "Division by zero",
+  "squareRootOfNegativeError": "Square root of negative number",
+  "noDescriptionAvailable": "No description available",
+  "close": "Close",
+  "errorLoadingMeasurementSystem": "Error loading measurement system",
+  "errorSettingUnit": "Error setting unit",
+  "errorUnitConversion": "Error converting units",
+  "errorConvertingToBaseUnit": "Error converting to base unit",
+  "errorParsingValue": "Error parsing value",
+  "errorCalculation": "Calculation error",
+  "errorCircleCalculation": "Error calculating Circle",
+  "errorPressureCalculation": "Error calculating Pressure",
+  "errorForceCalculation": "Error calculating Force",
+  "errorAreaCalculation": "Error calculating Area",
+  "errorFlowCalculation": "Error calculating Flow",
+  "errorVelocityCalculation": "Error calculating Velocity",
+  "errorAngleCalculation": "Error calculating angle",
+  "errorToArcCalculation": "Error calculating T.O./Arc",
+  "errorSelectingMaterial": "Error selecting material",
+  "errorSelectingPipeSize": "Error selecting pipe size",
+  "errorSelectingElbowType": "Error selecting elbow type",
+  "errorPercentCalculation": "Error calculating percent",
+  "errorOffsetCalculation": "Error processing Offset",
+  "errorRunCalculation": "Error processing Run",
+  "errorTravelCalculation": "Error processing Travel",
+  "errorCutbackCalculation": "Error calculating Cutback",
+  "errorWelderGapSave": "Error saving Welder's Gap",
+  "errorRollSave": "Error saving Roll",
+  "errorDmsDegConversion": "Error converting DMS ↔ DEG",
+  "errorLoadingPipeDatabase": "Error loading pipe database",
+  "errorLoadingFittingRadiiDatabase": "Error loading fitting radii database",
+  "errorGettingHistory": "Error getting history",
+  "errorClearingHistory": "Error clearing history",
+  "errorDeletingItem": "Error deleting item",
+  "errorSavingToMemory": "Error saving to memory",
+  "errorMemoryOperation": "Error with memory operation",
+  "errorSavingUnitCost": "Error saving unit cost",
+  "errorCostCalculation": "Error calculating cost",
+  "materialLabel": "Material: {material}",
+  "materialSizeLabel": "Material: {material}, Size: {size}\"",
+  "materialAvailableLabel": "Material: {material} (available: {available})",
+  
+  "@segmentConstructionCalculations": {
+    "---------": "---------",
+    "description": "Construction calculations"
+  },
+  "constructionCalculationError": "Calculation error: {error}",
+  "lengthWidthHeightMustBePositive": "Length, width and height must be greater than zero",
+  "lengthWidthMustBePositive": "Length and width must be greater than zero",
+  "widthMustBePositive": "Width must be greater than zero",
+  "heightMustBePositive": "Height must be greater than zero",
+  "baseHeightMustBePositive": "Base and height must be greater than zero",
+  "lengthWidthMustBeNonNegative": "Length and width must be non-negative",
+  "baseHeightMustBeNonNegative": "Base and height must be non-negative",
+  "lengthWidthHeightMustBeNonNegative": "Length, width and height must be non-negative",
+  "areasMustBePositiveWasteFactorGreaterEqualOne": "Areas must be greater than zero, waste factor >= 1",
+  "openingAreaCannotExceedWallArea": "Opening area cannot exceed wall area",
+  "angleMustBeInRange": "Angle must be in range (0, 90) degrees",
+  "runCannotBeZero": "Horizontal distance cannot be zero",
+  "slopeDistanceMustBeNonNegative": "Slope and distance must be non-negative",
+  "allValuesMustBeNonNegative": "All values must be non-negative",
+  "brickSizeWithMortarCannotBeZero": "Brick size with mortar cannot be zero",
+  "volumeCementBagWeightMustBePositive": "All values must be non-negative, bag weight must be greater than zero",
+  "formulaLabel": "Formula",
+  "constructionLengthUnitLabel": "Length unit",
+  "constructionAreaUnitLabel": "Area unit",
+  "constructionVolumeUnitLabel": "Volume unit",
+  "brickCountResultLabel": "Brick/Block Count",
+  "cementBagsResultLabel": "Number of Bags",
+  "piecesUnit": "pcs",
+  "bagsUnit": "bags",
+  "brickCountFormula": "Count = (wall_area - opening_area) / block_area × waste_factor",
+  "cementBagsFormula": "Bags = (concrete_volume × cement_kg_per_m³) / bag_weight",
+  "rectangleAreaFormula": "A = length × width",
+  "triangleAreaFormula": "A = (base × height) / 2",
+  "trapezoidAreaFormula": "A = ((base1 + base2) × height) / 2",
+  "boxVolumeFormula": "V = length × width × height",
+  "cylinderVolumeFormula": "V = π × radius² × height",
+  "baseLabel": "Base",
+  "heightLabelSimple": "Height",
+  "angleLabel": "Slope angle (degrees)",
+  "rafterLengthResultLabel": "Rafter length",
+  "slopePercentResultLabel": "Slope",
+  "slopeDegreesResultLabel": "Slope angle",
+  "riseLabel": "Rise",
+  "runLabel": "Horizontal distance",
+  "slopeLabel": "Slope (%)",
+  "distanceLabel": "Distance",
+  "elevationLabel": "Elevation",
+  "calculationModeFromDimensions": "By width and height",
+  "calculationModeFromAngle": "By width and angle",
+  "elevationFromSlopeMode": "Calculate elevation",
+  "distanceFromElevationMode": "Calculate distance",
+  "toggleModeTooltip": "Toggle mode",
+  "roofAreaSingleFormula": "A = length × width / cos(angle)",
+  "roofAreaDoubleFormula": "A = 2 × (length × width / cos(angle))",
+  "rafterLengthFromDimensionsFormula": "L = √(width² + height²)",
+  "rafterLengthFromAngleFormula": "L = width / cos(angle)",
+  "elevationFromSlopeFormula": "Elevation = (slope / 100) × distance",
+  "distanceFromElevationFormula": "Distance = elevation / (slope / 100)",
+  "slopePercentFormula": "Slope (%) = (rise / horizontal distance) × 100",
+  
+  "@segmentUnitNames": {
+    "description": "Unit names"
+  },
+  "unitNameMm": "Millimeter",
+  "unitNameCm": "Centimeter",
+  "unitNameM": "Meter",
+  "unitNameKm": "Kilometer",
+  "unitNameIn": "Inch",
+  "unitNameFt": "Foot",
+  "unitNameYd": "Yard",
+  "unitNameMi": "Mile",
+  "unitNameMm2": "Square millimeter",
+  "unitNameCm2": "Square centimeter",
+  "unitNameM2": "Square meter",
+  "unitNameKm2": "Square kilometer",
+  "unitNameIn2": "Square inch",
+  "unitNameFt2": "Square foot",
+  "unitNameYd2": "Square yard",
+  "unitNameMm3": "Cubic millimeter",
+  "unitNameCm3": "Cubic centimeter",
+  "unitNameM3": "Cubic meter",
+  "unitNameL": "Liter",
+  "unitNameIn3": "Cubic inch",
+  "unitNameFt3": "Cubic foot",
+  "unitNameYd3": "Cubic yard",
+  "unitNameGalUs": "Gallon (US)",
+  "unitNameGalUk": "Gallon (UK)",
+  "unitNameCuFt": "Cubic foot",
+  "unitNamePint": "Pint",
+  "unitNameQuart": "Quart",
+  "unitNameKg": "Kilogram",
+  "unitNameG": "Gram",
+  "unitNameT": "Tonne",
+  "unitNameLb": "Pound",
+  "unitNameOz": "Ounce",
+  "unitNameSt": "Stone",
+  "unitNameCelsius": "Celsius",
+  "unitNameFahrenheit": "Fahrenheit",
+  "unitNameKelvin": "Kelvin",
+  "unitNamePa": "Pascal",
+  "unitNameKpa": "Kilopascal",
+  "unitNameBar": "Bar",
+  "unitNameAtm": "Atmosphere",
+  "unitNamePsi": "PSI",
+  "unitNameMmhg": "Millimeter of mercury",
+  "unitNameInhg": "Inch of mercury",
+  "unitNameNm": "Newton-meter",
+  "unitNameKgfm": "Kilogram-force meter",
+  "unitNameFtlb": "Foot-pound",
+  "unitNameInlb": "Inch-pound",
+  "unitNameA": "Ampere",
+  "unitNameMa": "Milliampere",
+  "unitNameKa": "Kiloampere",
+  "unitNameV": "Volt",
+  "unitNameMv": "Millivolt",
+  "unitNameKv": "Kilovolt",
+  "unitNameW": "Watt",
+  "unitNameKw": "Kilowatt",
+  "unitNameMw": "Megawatt",
+  "unitNameHp": "Horsepower",
+  "unitNameHpMetric": "Horsepower (metric)",
+  "unitNameBtuh": "BTU per hour",
+  "unitNameFtLbS": "Foot-pound per second",
+  "unitNameKgM3": "Kilogram per cubic meter",
+  "unitNameGCm3": "Gram per cubic centimeter",
+  "unitNameLbFt3": "Pound per cubic foot",
+  "unitNameGMl": "Gram per milliliter",
+  "unitNameLps": "Liters per second",
+  "unitNameM3h": "Cubic meters per hour",
+  "unitNameGpm": "Gallons per minute",
+  "unitNameCfm": "Cubic feet per minute",
+  "unitNameCfs": "Cubic feet per second",
+  "unitNameKgL": "Kilogram per liter",
+  "unitNameLbGal": "Pound per gallon",
+  "unitNameOzGal": "Ounce per gallon",
+  
+  "@segmentSettings": {
+    "---------": "---------",
+    "description": "Application settings"
+  },
+  "settingsTitle": "Settings",
+  "settingsDescription": "Application settings: language, measurement units and other parameters",
+  "languageTitle": "Language",
+  "languageRussian": "Russian",
+  "languageEnglish": "English",
+  "languageRussianDescription": "Russian interface language",
+  "languageEnglishDescription": "English interface language",
+  "languageChanged": "Language changed to {language}",
+  "errorLoadingSettings": "Error loading settings: {error}",
+  "errorSavingSettings": "Error saving settings: {error}",
+  "getLanguageName": "{languageCode, select, ru {Russian} en {English} other {Unknown}}",
+  "getLanguageDescription": "{languageCode, select, ru {Russian interface language} en {English interface language} other {Unknown language}}",
+  
+  "@segmentHVACHelpers": {
+    "---------": "---------",
+    "description": "HVAC helper texts"
+  },
+  "hvacHeatingEstimatorTitle": "Heating Estimator",
+  "roomAreaHelper": "Room area",
+  "selectRoomTypeHelper": "Select room type",
+  "temperatureDifferenceHelperHeating": "Difference between desired and outdoor temperature",
+  "houseAreaHelper": "Total house area",
+  "ductAreaHelper": "Duct cross-sectional area or opening",
+  "airVelocityHelper": "Air flow velocity",
+  "atticAreaHelper": "Total attic area",
+  "heatingFormulaWhere": "where:",
+  "heatingFormulaPowerUnit": "{unit} - {description}",
+  "heatingFormulaAreaUnit": "Area in {unit}",
+  "heatingFormulaTempUnit": "Temperature difference in {unit}",
+  "heatingFormulaCoefficient": "Coefficient depends on room type",
+  "requiredHeatingPower": "Required heating power: {value} {unit}",
+  "@requiredHeatingPower": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  
+  "@segmentConstructionHelpers": {
+    "---------": "---------",
+    "description": "Construction calculation helper texts"
+  },
+  "lengthLabelSimple": "Length",
+  "widthLabelSimple": "Width",
+  "heightLabelSimple": "Height",
+  "baseLabel": "Base",
+  "base1Label": "Base 1",
+  "base2Label": "Base 2",
+  "slopeLabel": "Slope (%)",
+  "riseLabel": "Rise",
+  "horizontalDistanceLabel": "Horizontal distance",
+  "angleDegreesLabel": "Slope angle (degrees)",
+  "wallAreaLabel": "Wall area",
+  "openingAreaLabel": "Opening area (windows, doors)",
+  "openingAreaHelper": "Leave empty if there are no openings",
+  "blockAreaLabel": "Area of one block/brick",
+  "wasteFactorLabel": "Waste factor",
+  "wasteFactorHelper": "Usually 1.05-1.10 (5-10% waste)",
+  "concreteVolumeLabel": "Concrete volume (m³)",
+  "cementConsumptionLabel": "Cement consumption (kg/m³)",
+  "cementConsumptionHelper": "Usually 300-400 kg/m³ for M300-M400",
+  "bagWeightLabel": "Bag weight (kg)",
+  "bagWeightHelper": "Usually 50 kg",
+  "foundationLengthLabel": "Foundation length",
+  "foundationWidthLabel": "Foundation width",
+  "foundationHeightLabel": "Foundation height",
+  "areaUnitLabel": "Area unit",
+  "lengthUnitLabel": "Length unit",
+  "volumeUnitLabel": "Volume unit",
+  
+  "@segmentConverterHelpers": {
+    "---------": "---------",
+    "description": "Converter helper texts"
+  },
+  "enterValueHelper": "Enter value",
+  "enterTemperatureHelper": "Enter temperature to convert",
+  "unitNameFormat": "{symbol} - {name}",
+  "@unitNameFormat": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unitFormat": "{name} ({symbol})",
+  "@unitFormat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "swapUnitsTooltip": "Swap units",
+  "swapUnits": "Swap units",
+  "converterVolumeTitle": "Volume Converter",
+  "converterWeightTitle": "Weight Converter",
+  "converterLengthTitle": "Length Converter",
+  "converterPressureTitle": "Pressure Converter",
+  "converterTemperatureTitle": "Temperature Converter",
+  "converterTorqueTitle": "Torque Converter",
+  "converterMomentTitle": "Moment Converter",
+  "converterMechanicalPowerTitle": "Mechanical Power Converter",
+  "converterFlowRateTitle": "Flow Rate Converter",
+  "converterElectricalVoltageTitle": "Electrical Voltage Converter",
+  "converterElectricalPowerTitle": "Electrical Power Converter",
+  "converterElectricalCurrentTitle": "Electrical Current Converter",
+  "converterDensityTitle": "Density Converter",
+  "converterAirPressureTitle": "Air Pressure Converter",
+  "converterFluidTitle": "Fluid Converter",
+  "converterWeightOfLiquidsTitle": "Weight of Liquids Converter",
+  
+  "@segmentCalculatorRunner": {
+    "---------": "---------",
+    "description": "Universal calculator screen"
+  },
+  "results": "Results:",
+  "fanCatalog": "Fan Catalog",
+  "suitableFans": "Suitable Fans",
+  "unsuitableFans": "Unsuitable Fans",
+  "fansNotFound": "Fans not found",
+  "chart": "Chart",
+  "select": "Select",
+  "selectFan": "Select Fan",
+  "selectFanMessage": "Fan \"{manufacturer} {model}\" will be selected for the project.\n\nWorking pressure: {pressure} Pa\nPower: {power} kW",
+  "@selectFanMessage": {
+    "placeholders": {
+      "manufacturer": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      },
+      "pressure": {
+        "type": "String"
+      },
+      "power": {
+        "type": "String"
+      }
+    }
+  },
+  "fanSelected": "Fan \"{manufacturer} {model}\" selected",
+  "@fanSelected": {
+    "placeholders": {
+      "manufacturer": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "workingPressure": "Working Pressure",
+  "power": "Power",
+  "calculatorsNotFound": "Calculators not found",
+  "parameters": "Parameters:",
+  "workingPoint": "Working Point:",
+  "flow": "Flow:",
+  "pressure": "Pressure:",
+  "systemCurve": "System Curve:",
+  "constructionCategory": "Construction",
+  "hvacCategory": "HVAC",
+  "electricalCategory": "Electrical",
+  "convertersCategory": "Converters",
+  "suitable": "Suitable",
+  "notSuitable": "Not Suitable"
+}

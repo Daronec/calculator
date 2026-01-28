@@ -1,0 +1,47 @@
+---
+description: Паттерны отладки и логирования в калькуляторе
+globs: lib/features/calculator/presentation/screens/calculator/calculator_wm.dart
+---
+
+# Отладка и логирование в калькуляторе
+
+## Критические точки для отладки
+
+### 1. Состояние составных единиц
+```dart
+debugPrint('_updateDisplay: _hasFeetInchInput=$_hasFeetInchInput, _hasFractionInput=$_hasFractionInput, _fractionNumerator=$_fractionNumerator, _fractionDenominator=$_fractionDenominator');
+```
+
+### 2. Отображение значений
+```dart
+debugPrint('_updateDisplay: показываем составные единицы: ${_feetValue.toInt()} Feet - ${_formatResult(_inchValue)} Inch');
+```
+
+### 3. Ввод единиц измерения
+```dart
+debugPrint('Ввод дюймов (извлечено из выражения): $value дюймов, добавлено в выражение как $value, знак: $signText, включен режим ввода дроби');
+```
+
+### 4. Вычисление результатов
+```dart
+debugPrint('Вычисление составных единиц: $expressionText = $resultText');
+```
+
+## Паттерны отладки
+
+### Отслеживание состояния
+- Всегда логировать изменения `_hasFeetInchInput`, `_hasFractionInput`
+- Отслеживать значения `_feetValue`, `_inchValue`, `_fractionNumerator`, `_fractionDenominator`
+- Логировать установку `leftUnitDisplay` и `rightUnitDisplay`
+
+### Отладка парсинга
+- Логировать входные строки перед парсингом
+- Проверять результаты регулярных выражений
+- Отслеживать преобразования типов (int ↔ double)
+
+### Отладка UI
+- Логировать значения `display.value`, `leftUnitDisplay.value`, `rightUnitDisplay.value`
+- Проверять условия отображения в `_updateDisplay()`
+
+## Примеры из проекта
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart) - основные точки отладки

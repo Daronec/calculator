@@ -1,0 +1,116 @@
+---
+description: Обработка ошибок и отладка в проекте
+---
+
+# Обработка ошибок и отладка
+
+## Типичные ошибки
+
+### Null check operator
+```dart
+// ❌ Ошибка: Null check operator used on a null value
+AppLocalizations.of(context)!
+
+// ✅ Решение: Безопасная проверка
+final localizations = AppLocalizations.of(context);
+if (localizations == null) {
+  return const Scaffold(
+    body: Center(child: CircularProgressIndicator()),
+  );
+}
+```
+
+### Навигация в build методе
+```dart
+// ❌ Ошибка: Navigator.of(context).pop() в build
+@override
+Widget build(BuildContext context) {
+  return IconButton(
+    onPressed: () => Navigator.of(context).pop(), // Неправильно
+    icon: Icon(Icons.close),
+  );
+}
+
+// ✅ Решение: Вынести в WidgetModel
+// В WidgetModel
+void goBack() {
+  context.router.maybePop();
+}
+
+// В UI
+IconButton(
+  onPressed: wm.goBack,
+  icon: Icon(Icons.close),
+)
+```
+
+## Отладка
+
+### DebugPrint
+Используйте `debugPrint` для отслеживания состояния:
+```dart
+void _onTabTapped(BuildContext context, int index) {
+  debugPrint('MainFlow: нажата вкладка с индексом: $index');
+  // ... логика
+}
+```
+
+### Проверка состояния
+```dart
+@override
+void initState() {
+  super.initState();
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) { // Всегда проверяйте mounted
+      setState(() {
+        _currentIndex = _getCurrentIndex(context);
+      });
+    }
+  });
+}
+```
+
+## Обработка исключений
+
+### Try-catch для локализации
+```dart
+AppLocalizations? get l10nSafe {
+  try {
+    return context.l10n;
+  } catch (e) {
+    debugPrint('Ошибка получения локализации: $e');
+    return null;
+  }
+}
+```
+
+### Fallback UI
+```dart
+Widget build(BuildContext context) {
+  final localizations = AppLocalizations.of(context);
+  if (localizations == null) {
+    return const Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 16),
+            Text('Загрузка...'),
+          ],
+        ),
+      ),
+    );
+  }
+  
+  return SafeArea(
+    child: Scaffold(
+      // ... основной UI
+    ),
+  );
+}
+```
+
+## Примеры из проекта
+- [main_flow.dart](mdc:lib/features/app/presentation/main_flow.dart)
+- [hvac_exhaust_fan_by_room_size_screen.dart](mdc:lib/features/calculations/presentation/screens/hvac_exhaust_fan_by_room_size/hvac_exhaust_fan_by_room_size_screen.dart)

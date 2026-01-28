@@ -1,0 +1,75 @@
+---
+description: Управление состоянием навигации в BottomNavigationBar
+---
+
+# Управление состоянием навигации
+
+## Проблема
+При использовании `BottomNavigationBar` с `AutoRoute` цвет активной вкладки может не обновляться из-за асинхронности навигации.
+
+## Решение
+Используйте локальное состояние для отслеживания текущей вкладки:
+
+```dart
+class _MainFlowState extends State<MainFlow> {
+  int _currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Инициализируем индекс на основе текущего маршрута
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() {
+          _currentIndex = _getCurrentIndex(context);
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: const AutoRouter(),
+      bottomNavigationBar: _buildBottomNavigationBar(context),
+    );
+  }
+
+  Widget _buildBottomNavigationBar(BuildContext context) {
+    return BottomNavigationBar(
+      currentIndex: _currentIndex, // Используем локальное состояние
+      onTap: (index) => _onTabTapped(context, index),
+      // ... остальные параметры
+    );
+  }
+
+  void _onTabTapped(BuildContext context, int index) {
+    // Сначала обновляем локальное состояние
+    setState(() {
+      _currentIndex = index;
+    });
+    
+    // Затем выполняем навигацию
+    switch (index) {
+      case 0:
+        context.router.navigate(const CalculatorFlowRoute());
+        break;
+      case 1:
+        context.router.navigate(const CalculationsFlowRoute());
+        break;
+      case 2:
+        context.router.navigate(const NotebookFlowRoute());
+        break;
+    }
+  }
+}
+```
+
+## Ключевые принципы
+1. **Локальное состояние** - используйте `_currentIndex` для отслеживания активной вкладки
+2. **Порядок операций** - сначала обновляйте состояние, затем навигацию
+3. **Инициализация** - устанавливайте правильный индекс при запуске
+4. **Отладка** - добавляйте `debugPrint` для мониторинга
+
+## Примеры из проекта
+- [main_flow.dart](mdc:lib/features/app/presentation/main_flow.dart)

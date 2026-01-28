@@ -1,0 +1,40 @@
+---
+globs: lib/features/**/presentation/**/*.dart
+---
+
+# Паттерн ValueNotifier
+
+## Принципы
+- Все изменяемые данные в WidgetModel должны быть ValueNotifier
+- Использование ValueListenableBuilder для реактивности UI
+- Правильное управление жизненным циклом (dispose)
+
+## Примеры использования
+```dart
+// В WidgetModel
+late final ValueNotifier<String> expression = ValueNotifier<String>('');
+late final ValueNotifier<String> result = ValueNotifier<String>('0');
+late final ValueNotifier<bool> isCalculating = ValueNotifier<bool>(false);
+
+@override
+void dispose() {
+  expression.dispose();
+  result.dispose();
+  isCalculating.dispose();
+  super.dispose();
+}
+```
+
+```dart
+// В UI
+ValueListenableBuilder<String>(
+  valueListenable: wm.expression,
+  builder: (context, expression, child) {
+    return Text(expression);
+  },
+)
+```
+
+## Примеры из проекта
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart)
+- [calculator_screen.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_screen.dart)

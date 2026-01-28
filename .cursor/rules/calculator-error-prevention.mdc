@@ -1,0 +1,70 @@
+---
+description: Предотвращение типичных ошибок в калькуляторе
+globs: lib/features/calculator/**/*.dart
+---
+
+# Предотвращение ошибок в калькуляторе
+
+## Типичные ошибки и их решения
+
+### 1. Парсинг дробных чисел
+```dart
+// ОШИБКА: Потеря дробной части
+final inchValue = int.parse("18.25"); // Результат: 18
+
+// ПРАВИЛЬНО: Сохранение дробной части
+final inchValue = double.parse("18.25"); // Результат: 18.25
+```
+
+### 2. Регулярные выражения
+```dart
+// ОШИБКА: Только целые числа
+RegExp(r'(\d+)\s*\\frac\{(\d*)\}\{(\d*)\}')
+
+// ПРАВИЛЬНО: Дробные числа
+RegExp(r'(\d+(?:\.\d+)?)\s*\\frac\{(\d*)\}\{(\d*)\}')
+```
+
+### 3. Отображение единиц измерения
+```dart
+// ОШИБКА: Дублирование единиц в компоненте
+Text('Feet') // В CompositeUnitDisplay
+
+// ПРАВИЛЬНО: Разделение ответственности
+// CompositeUnitDisplay: только числа
+// leftUnitDisplay/rightUnitDisplay: только единицы
+```
+
+### 4. Установка состояния после вычисления
+```dart
+// ОШИБКА: Забыть установить единицы измерения
+_feetValue = resultFeet.toDouble();
+_inchValue = resultInches.toDouble();
+// Забыли leftUnitDisplay и rightUnitDisplay!
+
+// ПРАВИЛЬНО: Полная установка состояния
+_feetValue = resultFeet.toDouble();
+_inchValue = resultInches.toDouble();
+leftUnitDisplay.value = 'Feet';
+rightUnitDisplay.value = 'Inch';
+```
+
+## Чек-лист для проверки
+
+### Перед коммитом проверить:
+- [ ] Дробные числа парсятся как `double`, не `int`
+- [ ] Регулярные выражения поддерживают дробные числа
+- [ ] Единицы измерения устанавливаются после вычисления
+- [ ] Нет дублирования единиц в UI компонентах
+- [ ] ValueNotifier правильно обновляются
+- [ ] UI компоненты разделены по ответственности
+
+### При отладке проверить:
+- [ ] Логи показывают правильные значения
+- [ ] Состояние `_hasFeetInchInput`, `_hasFractionInput` корректно
+- [ ] `leftUnitDisplay` и `rightUnitDisplay` установлены
+- [ ] `display.value` содержит правильную строку
+
+## Примеры из проекта
+- [calculator_wm.dart](mdc:lib/features/calculator/presentation/screens/calculator/calculator_wm.dart) - основные паттерны
+- [composite_unit_display.dart](mdc:lib/features/calculator/presentation/widgets/composite_unit_display.dart) - парсинг и отображение

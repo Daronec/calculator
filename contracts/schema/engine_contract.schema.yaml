@@ -1,0 +1,63 @@
+type: object
+required:
+  - name
+  - invariants
+properties:
+  name:
+    type: string
+    description: Имя контракта
+
+  invariants:
+    type: array
+    description: Список инвариантов контракта
+    items:
+      type: object
+      required: [id, description]
+      properties:
+        id:
+          type: string
+          description: Уникальный идентификатор инварианта
+        description:
+          type: string
+          description: Описание инварианта
+
+  forbidden_patterns:
+    type: array
+    description: Запрещенные паттерны в коде
+    items:
+      type: string
+
+  required_behaviors:
+    type: array
+    description: Требуемые поведения
+    items:
+      type: string
+
+  causal_rules:
+    type: array
+    description: Причинно-следственные правила
+    items:
+      type: object
+      required: [id, when, then]
+      properties:
+        id:
+          type: string
+        when:
+          type: object
+        then:
+          type: object
+
+  dependencies:
+    type: array
+    description: Зависимости между компонентами
+    items:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: string
+        forbidden_when:
+          type: object
+        required_when:
+          type: object
+
